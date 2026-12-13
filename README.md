@@ -9,7 +9,7 @@
 </p>
 
 <p>
-  <a href="https://pypi.org/project/nvkchem/">PyPi</a>
+  <a href="https://pypi.org/project/nvkchem/">PyPi</a> •
   <a href="#-why-nvkchem">Why NVKChem?</a> •
   <a href="#-rendered-showcase">Showcase</a> •
   <a href="#-quickstart-zero-coordinate-api">Quickstart</a> •
