@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nvkchem"
+version = "1.0.0"
+description = "NVKChem (Notation & Visualization Kit for Chemistry) — Publication-quality ACS 1996 / ChemDraw-grade programmatic chemical reaction mechanism, equation, and catalytic cycle renderer for Python, YAML DSL, and AI PDF pipelines."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "SBP359" }
+]
+keywords = [
+    "nvkchem",
+    "chemistry",
+    "cheminformatics",
+    "reaction-mechanisms",
+    "svg",
+    "chemdraw",
+    "rdkit",
+    "catalytic-cycles",
+    "vector-graphics",
+    "acs-1996",
+    "pdf-generation",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Multimedia :: Graphics :: Editors :: Vector-Based",
+]
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/SBP359/NVKChem"
+Repository = "https://github.com/SBP359/NVKChem"
+Documentation = "https://github.com/SBP359/NVKChem/blob/main/docs/nvkchem_documentation.pdf"
+Issues = "https://github.com/SBP359/NVKChem/issues"
+
+[project.optional-dependencies]
+rdkit = ["rdkit>=2023.9.1"]
+export = ["cairosvg>=2.7.0", "Pillow>=10.0.0"]
+all = ["rdkit>=2023.9.1", "cairosvg>=2.7.0", "Pillow>=10.0.0"]
+dev = ["pytest>=7.4.0", "mypy>=1.7.0", "ruff>=0.1.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

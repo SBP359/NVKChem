@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="617.9" height="428.5" viewBox="-28.00 -64.36 617.86 428.54">
+<defs>
+  <marker id="md-rxn-full-111111" viewBox="0 0 12 7" refX="10.4" refY="3.5" markerWidth="10.8" markerHeight="6.6" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0.2,0.5 L 11.2,3.5 L 0.2,6.5 L 2.9,3.5 Z" fill="#111111"/></marker>
+  <marker id="md-curved-full-C62828" viewBox="0 0 11 7" refX="9.4" refY="3.5" markerWidth="9.2" markerHeight="6.0" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0.2,0.6 L 10.2,3.5 L 0.2,6.4 L 2.7,3.5 Z" fill="#C62828"/></marker>
+</defs>
+<rect x="-28.00" y="-64.36" width="617.86" height="428.54" fill="#FFFFFF"/>
+<text x="280.93" y="-35.36" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16.50" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="700">SN<tspan dy="4.12" font-size="11.88">1</tspan><tspan dy="-4.12"> Solvolysis of <tspan font-style="italic">tert</tspan>-Butyl Chloride (2D Mechanistic Box)</tspan></text>
+<g class="md-bracket">
+<path d="M 322.55,0.00 L 314.55,0.00 L 314.55,103.10 L 322.55,103.10" fill="none" stroke="#333333" stroke-width="1.36" stroke-linecap="square"/>
+<path d="M 481.92,0.00 L 489.92,0.00 L 489.92,103.10 L 481.92,103.10" fill="none" stroke="#333333" stroke-width="1.36" stroke-linecap="square"/>
+</g>
+<g class="md-molecule" data-name="tbucl">
+<line x1="78.85" y1="53.24" x2="60.01" y2="53.24" stroke="#141414" stroke-width="1.70" stroke-linecap="round"/>
+<line x1="88.61" y1="41.19" x2="88.61" y2="26.92" stroke="#141414" stroke-width="1.70" stroke-linecap="round"/>
+<line x1="88.61" y1="65.29" x2="88.61" y2="79.56" stroke="#141414" stroke-width="1.70" stroke-linecap="round"/>
+<line x1="98.37" y1="53.24" x2="118.47" y2="53.24" stroke="#00695C" stroke-width="1.70" stroke-linecap="round"/>
+<text x="88.61" y="53.24" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#AD1457" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">C</text>
+<text x="44.61" y="53.24" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">H<tspan dy="3.50" font-size="10.08">3</tspan><tspan dy="-3.50">C</tspan></text>
+<text x="88.61" y="15.24" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">CH<tspan dy="3.50" font-size="10.08">3</tspan></text>
+<text x="88.61" y="91.24" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">CH<tspan dy="3.50" font-size="10.08">3</tspan></text>
+<text x="130.61" y="53.24" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#00695C" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">Cl</text>
+<circle cx="128.41" cy="39.69" r="1.65" fill="#00695C"/>
+<circle cx="132.81" cy="39.69" r="1.65" fill="#00695C"/>
+<circle cx="143.61" cy="51.04" r="1.65" fill="#00695C"/>
+<circle cx="143.61" cy="55.44" r="1.65" fill="#00695C"/>
+<circle cx="132.81" cy="66.79" r="1.65" fill="#00695C"/>
+<circle cx="128.41" cy="66.79" r="1.65" fill="#00695C"/>
+<text x="88.92" y="115.29" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" fill="#AD1457" text-anchor="middle" dominant-baseline="central" font-style="italic">electrophile (substrate)</text>
+</g>
+<g class="md-molecule" data-name="tbu_cat">
+<line x1="371.67" y1="51.55" x2="353.94" y2="51.55" stroke="#141414" stroke-width="1.70" stroke-linecap="round"/>
+<line x1="389.23" y1="39.50" x2="397.04" y2="27.43" stroke="#141414" stroke-width="1.70" stroke-linecap="round"/>
+<line x1="389.23" y1="63.60" x2="397.04" y2="75.67" stroke="#141414" stroke-width="1.70" stroke-linecap="round"/>
+<text x="381.43" y="51.55" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#AD1457" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">C</text>
+<text x="339.43" y="51.55" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">H<tspan dy="3.50" font-size="10.08">3</tspan><tspan dy="-3.50">C</tspan></text>
+<text x="403.43" y="17.55" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">CH<tspan dy="3.50" font-size="10.08">3</tspan></text>
+<text x="403.43" y="85.55" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">CH<tspan dy="3.50" font-size="10.08">3</tspan></text>
+<circle cx="393.72" cy="42.63" r="6.20" fill="#FFFFFF" stroke="#AD1457" stroke-width="1.25"/>
+<line x1="390.31" y1="42.63" x2="397.13" y2="42.63" stroke="#AD1457" stroke-width="1.35" stroke-linecap="round"/>
+<line x1="393.72" y1="39.22" x2="393.72" y2="46.04" stroke="#AD1457" stroke-width="1.35" stroke-linecap="round"/>
+</g>
+<g class="md-molecule" data-name="cl_anion">
+<text x="461.81" y="51.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#00695C" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">Cl</text>
+<circle cx="459.61" cy="37.78" r="1.65" fill="#00695C"/>
+<circle cx="464.01" cy="37.78" r="1.65" fill="#00695C"/>
+<circle cx="474.81" cy="49.13" r="1.65" fill="#00695C"/>
+<circle cx="474.81" cy="53.53" r="1.65" fill="#00695C"/>
+<circle cx="464.01" cy="64.88" r="1.65" fill="#00695C"/>
+<circle cx="459.61" cy="64.88" r="1.65" fill="#00695C"/>
+<circle cx="448.81" cy="53.53" r="1.65" fill="#00695C"/>
+<circle cx="448.81" cy="49.13" r="1.65" fill="#00695C"/>
+<circle cx="472.42" cy="62.32" r="6.20" fill="#FFFFFF" stroke="#00695C" stroke-width="1.25"/>
+<line x1="469.01" y1="62.32" x2="475.83" y2="62.32" stroke="#00695C" stroke-width="1.35" stroke-linecap="round"/>
+</g>
+<g class="md-molecule" data-name="water">
+<line x1="528.80" y1="44.79" x2="537.73" y2="38.61" stroke="#1565C0" stroke-width="1.70" stroke-linecap="round"/>
+<line x1="528.80" y1="58.31" x2="537.73" y2="64.49" stroke="#1565C0" stroke-width="1.70" stroke-linecap="round"/>
+<text x="519.04" y="51.55" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#1565C0" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">O</text>
+<text x="545.04" y="33.55" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#1565C0" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">H</text>
+<text x="545.04" y="69.55" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#1565C0" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">H</text>
+<circle cx="512.06" cy="63.15" r="1.65" fill="#1565C0"/>
+<circle cx="508.77" cy="60.23" r="1.65" fill="#1565C0"/>
+<circle cx="508.77" cy="42.87" r="1.65" fill="#1565C0"/>
+<circle cx="512.06" cy="39.95" r="1.65" fill="#1565C0"/>
+<text x="528.86" y="93.60" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" fill="#1565C0" text-anchor="middle" dominant-baseline="central" font-style="italic">nucleophile</text>
+</g>
+<g class="md-molecule" data-name="oxonium">
+<line x1="419.51" y1="271.33" x2="401.77" y2="271.33" stroke="#141414" stroke-width="1.70" stroke-linecap="round"/>
+<line x1="429.27" y1="259.28" x2="429.27" y2="246.11" stroke="#141414" stroke-width="1.70" stroke-linecap="round"/>
+<line x1="429.27" y1="283.38" x2="429.27" y2="296.55" stroke="#141414" stroke-width="1.70" stroke-linecap="round"/>
+<line x1="439.03" y1="271.33" x2="461.51" y2="271.33" stroke="#141414" stroke-width="1.70" stroke-linecap="round"/>
+<line x1="481.03" y1="263.07" x2="489.96" y2="255.51" stroke="#1565C0" stroke-width="1.70" stroke-linecap="round"/>
+<line x1="481.03" y1="279.59" x2="489.96" y2="287.15" stroke="#1565C0" stroke-width="1.70" stroke-linecap="round"/>
+<text x="429.27" y="271.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">C</text>
+<text x="387.27" y="271.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">H<tspan dy="3.50" font-size="10.08">3</tspan><tspan dy="-3.50">C</tspan></text>
+<text x="429.27" y="235.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">CH<tspan dy="3.50" font-size="10.08">3</tspan></text>
+<text x="429.27" y="307.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">CH<tspan dy="3.50" font-size="10.08">3</tspan></text>
+<text x="471.27" y="271.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#1565C0" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">O</text>
+<text x="497.27" y="249.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#1565C0" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">H</text>
+<text x="497.27" y="293.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#1565C0" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">H</text>
+<circle cx="468.86" cy="284.81" r="1.65" fill="#1565C0"/>
+<circle cx="464.73" cy="283.30" r="1.65" fill="#1565C0"/>
+<circle cx="460.66" cy="282.33" r="6.20" fill="#FFFFFF" stroke="#C62828" stroke-width="1.25"/>
+<line x1="457.25" y1="282.33" x2="464.07" y2="282.33" stroke="#C62828" stroke-width="1.35" stroke-linecap="round"/>
+<line x1="460.66" y1="278.92" x2="460.66" y2="285.74" stroke="#C62828" stroke-width="1.35" stroke-linecap="round"/>
+<text x="438.21" y="331.38" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" fill="#C62828" text-anchor="middle" dominant-baseline="central" font-style="italic">conjugate acid</text>
+</g>
+<g class="md-molecule" data-name="tbuoh">
+<line x1="48.19" y1="271.33" x2="30.46" y2="271.33" stroke="#141414" stroke-width="1.70" stroke-linecap="round"/>
+<line x1="57.95" y1="259.28" x2="57.95" y2="246.11" stroke="#141414" stroke-width="1.70" stroke-linecap="round"/>
+<line x1="57.95" y1="283.38" x2="57.95" y2="296.55" stroke="#141414" stroke-width="1.70" stroke-linecap="round"/>
+<line x1="67.71" y1="271.33" x2="85.45" y2="271.33" stroke="#2E7D32" stroke-width="1.70" stroke-linecap="round"/>
+<text x="57.95" y="271.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#2E7D32" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">C</text>
+<text x="15.95" y="271.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">H<tspan dy="3.50" font-size="10.08">3</tspan><tspan dy="-3.50">C</tspan></text>
+<text x="57.95" y="235.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">CH<tspan dy="3.50" font-size="10.08">3</tspan></text>
+<text x="57.95" y="307.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">CH<tspan dy="3.50" font-size="10.08">3</tspan></text>
+<text x="99.95" y="271.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#1565C0" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">OH</text>
+<circle cx="105.56" cy="258.50" r="1.65" fill="#1565C0"/>
+<circle cx="109.37" cy="260.70" r="1.65" fill="#1565C0"/>
+<circle cx="109.37" cy="281.96" r="1.65" fill="#1565C0"/>
+<circle cx="105.56" cy="284.16" r="1.65" fill="#1565C0"/>
+<text x="56.52" y="331.38" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" fill="#2E7D32" text-anchor="middle" dominant-baseline="central" font-style="italic">solvolysis product</text>
+</g>
+<g class="md-molecule" data-name="h3o">
+<text x="155.92" y="276.05" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.00" fill="#C62828" text-anchor="middle" dominant-baseline="central" font-weight="500" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">H<tspan dy="3.50" font-size="10.08">3</tspan><tspan dy="-3.50">O</tspan></text>
+<circle cx="170.33" cy="265.06" r="6.20" fill="#FFFFFF" stroke="#C62828" stroke-width="1.25"/>
+<line x1="166.92" y1="265.06" x2="173.74" y2="265.06" stroke="#C62828" stroke-width="1.35" stroke-linecap="round"/>
+<line x1="170.33" y1="261.65" x2="170.33" y2="268.47" stroke="#C62828" stroke-width="1.35" stroke-linecap="round"/>
+</g>
+<text x="127.04" y="271.33" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15.50" fill="#141414" text-anchor="middle" dominant-baseline="central" font-weight="500">+</text>
+<g class="md-reaction-arrow">
+<path d="M 179.20,60.44 L 298.55,60.44 L 290.75,56.64" fill="none" stroke="#111111" stroke-width="1.61" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 298.55,65.84 L 179.20,65.84 L 187.00,69.64" fill="none" stroke="#111111" stroke-width="1.61" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="238.87" y="51.14" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="500">slow (RDS)</text>
+<text x="238.87" y="81.14" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.28" fill="#111111" text-anchor="middle" dominant-baseline="central">−Cl<tspan dy="-3.72" font-size="8.12">−</tspan></text>
+</g>
+<g class="md-reaction-arrow">
+<path d="M 440.91,142.28 L 440.91,210.28 L 444.71,202.48" fill="none" stroke="#111111" stroke-width="1.61" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 435.51,210.28 L 435.51,142.28 L 431.71,150.08" fill="none" stroke="#111111" stroke-width="1.61" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="452.21" y="180.28" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" fill="#111111" text-anchor="start" dominant-baseline="central" font-weight="500">+ H<tspan dy="3.00" font-size="8.64">2</tspan><tspan dy="-3.00">O (fast)</tspan></text>
+</g>
+<g class="md-reaction-arrow">
+<path d="M 356.39,283.93 L 193.83,283.93 L 201.63,287.73" fill="none" stroke="#111111" stroke-width="1.61" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 193.83,278.53 L 356.39,278.53 L 348.59,274.73" fill="none" stroke="#111111" stroke-width="1.61" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="275.11" y="269.23" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" fill="#111111" text-anchor="middle" dominant-baseline="central" font-weight="500">+ H<tspan dy="3.00" font-size="8.64">2</tspan><tspan dy="-3.00">O</tspan></text>
+<text x="275.11" y="299.23" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.28" fill="#111111" text-anchor="middle" dominant-baseline="central">deprotonation</text>
+</g>
+<g class="md-reaction-arrow">
+<line x1="88.92" y1="136.09" x2="88.92" y2="210.28" stroke="#111111" stroke-width="1.70" stroke-linecap="round" marker-end="url(#md-rxn-full-111111)"/>
+<text x="102.92" y="177.19" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" fill="#111111" text-anchor="start" dominant-baseline="central" font-weight="500">H<tspan dy="3.00" font-size="8.64">2</tspan><tspan dy="-3.00">O, 25 °C</tspan></text>
+<text x="74.92" y="177.19" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.28" fill="#111111" text-anchor="end" dominant-baseline="central">overall SN<tspan dy="2.82" font-size="8.12">1</tspan></text>
+</g>
+<path d="M 111.18,57.45 C 114.75,67.00 129.35,63.04 129.86,59.07" fill="none" stroke="#FFFFFF" stroke-width="4.0" stroke-linecap="round" opacity="0.82"/>
+<path class="md-curved-arrow" d="M 111.18,57.45 C 114.75,67.00 129.35,63.04 129.86,59.07" fill="none" stroke="#C62828" stroke-width="1.60" stroke-linecap="round" marker-end="url(#md-curved-full-C62828)"/>
+<path d="M 509.00,58.49 C 479.57,-8.22 408.20,-9.71 385.44,42.39" fill="none" stroke="#FFFFFF" stroke-width="4.0" stroke-linecap="round" opacity="0.82"/>
+<path class="md-curved-arrow" d="M 509.00,58.49 C 479.57,-8.22 408.20,-9.71 385.44,42.39" fill="none" stroke="#C62828" stroke-width="1.60" stroke-linecap="round" marker-end="url(#md-curved-full-C62828)"/>
+<path d="M 485.75,263.77 C 489.97,273.53 479.47,279.81 474.58,274.76" fill="none" stroke="#FFFFFF" stroke-width="4.0" stroke-linecap="round" opacity="0.82"/>
+<path class="md-curved-arrow" d="M 485.75,263.77 C 489.97,273.53 479.47,279.81 474.58,274.76" fill="none" stroke="#C62828" stroke-width="1.60" stroke-linecap="round" marker-end="url(#md-curved-full-C62828)"/>
+<text x="402.23" y="119.38" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.00" fill="#AD1457" text-anchor="middle" dominant-baseline="central">carbocation ion pair</text>
+</svg>
