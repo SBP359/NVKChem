@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/nvkchem-logo.png" alt="NVKChem — Notation & Visualization Kit for Chemistry" width="460" />
+<img src="assets/nvkchem-logo.png" alt="NVKChem — Notation & Visualization Kit for Chemistry" width="461" />
 
 <h3>Notation &amp; Visualization Kit for Chemistry — ACS 1996 / ChemDraw-Grade Mechanisms in Code</h3>
 
