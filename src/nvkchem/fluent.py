@@ -142,6 +142,17 @@ class Mol:
         return cls(mol, atags, btags)
 
     @classmethod
+    def from_smiles(
+        cls,
+        smiles: str,
+        *,
+        name: str = "mol",
+        mode: StructureMode = "skeletal",
+    ) -> Mol:
+        """Alias for :meth:`smiles` matching :meth:`Molecule.from_smiles`."""
+        return cls.smiles(smiles, name=name, mode=mode)
+
+    @classmethod
     def single(
         cls,
         symbol: str,
@@ -333,6 +344,50 @@ class Mol:
             a.lone_pairs.clear()
             self.mol.add_lone_pair(a.index, count=lone_pairs, color=color or a.color)
         return self
+
+    def bond(
+        self,
+        a1_tag: str,
+        a2_tag: str,
+        bond: BondType = "dotted",
+        *,
+        color: str | None = None,
+        bond_tag: str | None = None,
+    ) -> Mol:
+        """Alias for :meth:`connect` to add or update a bond between two tagged atoms."""
+        return self.connect(a1_tag, a2_tag, bond=bond, color=color, bond_tag=bond_tag)
+
+    def charge(
+        self,
+        tag: str,
+        value: int,
+        *,
+        angle_deg: float | None = None,
+        color: str | None = None,
+    ) -> Mol:
+        """Set the integer formal charge on a tagged atom."""
+        return self.set_atom(tag, charge=value, charge_angle_deg=angle_deg, color=color)
+
+    def partial_charge(
+        self,
+        tag: str,
+        value: str,
+        *,
+        angle_deg: float | None = None,
+        color: str | None = None,
+    ) -> Mol:
+        """Set a partial charge label (e.g. ``"δ+"`` or ``"δ-"``) on a tagged atom."""
+        return self.set_atom(tag, partial_charge=value, partial_charge_angle_deg=angle_deg, color=color)
+
+    def lone_pairs(
+        self,
+        tag: str,
+        count: int,
+        *,
+        color: str | None = None,
+    ) -> Mol:
+        """Set the number of lone pairs on a tagged atom."""
+        return self.set_atom(tag, lone_pairs=count, color=color)
 
     def resolve_anchor(self, expr: str) -> AnchorRef:
         """Resolve shorthand ``"pi"``, ``"B"``, or ``"O.lp0"`` into an :class:`AnchorRef`."""

@@ -1,14 +1,25 @@
 # Changelog
 
-All notable changes to **nvkchem** are documented in this file.
+All notable changes to **NVKChem** (*Notation & Visualization Kit for Chemistry*) are documented in this file.
 
-## [1.0.3] — 2026-12-13
+## [1.0.4] - 2026-12-13
 
 ### Added
-- **Core Geometry & Router (`nvkchem.core.geometry`)**: Immutable `Vec2` and `BBox`, cubic/quadratic Bézier primitives, widest-gap angular slot solver for lone pairs and formal charges, and obstacle-penalized collision-free curved arrow router.
-- **Molecular Graph (`nvkchem.core.molecule`)**: Skeletal, condensed, and full Lewis structure modes; superatoms/R-groups; 3D solid/hashed/wavy stereo bonds; forming/cleaving/dative mechanistic bonds; RDKit SMILES/SMARTS bridge with pure-Python 2D fallback.
-- **Zero-Coordinate Fluent API (`nvkchem.fluent`)**: `Mol.ring()`, `.attach()`, `.dock_parallel()`, `.connect()`, `Scheme` (pure-white ACS/JACS default), and optional `PhaseScheme` (multi-phase editorial artboard).
-- **Three Layout Engines (`nvkchem.layout`)**: Multi-row centered `LinearLayout`, 2D `GridLayout` mechanistic box, and elliptical `CycleLayout` with tangential entry/exit branch arrows.
-- **Pure-SVG Vector Backend (`nvkchem.render`)**: Exact ACS Document 1996 proportions, sculpted concave arrowheads, progressive 7-bar hashes, white knockout halos, automatic chemical sub/superscript & italic stereochemical prefixes (*syn*, *trans*, *cis*, *tert*), plus PNG/PDF exporters.
-- **YAML & Single-Line Text DSL (`nvkchem.dsl`)**: Declarative mechanism authoring via YAML or one-line reaction equations.
-- **Five Showcase Examples & Full Test Suite**: Aza-Michael cyclization, SiCl₄ Lewis-base catalytic cycle, SN1 mechanistic box, and Hydroboration–Oxidation (both pure-white and optional editorial modes).
+- **Chemical Fidelity Validation Engine (`nvkchem.core.validation`)**: Added `validate_molecule()`, `validate_scene()`, `ValidationReport`, and `ValidationIssue` to verify atomic valence limits, first-row octet consistency, formal charge bounds, lone-pair counts, duplicate/zero-length bonds, atom-collision geometry, and curved electron-pushing arrow integrity (including `‡` transition-state tolerance).
+- **Single-Source Version Resolution (`nvkchem._version`)**: Synchronized runtime `nvkchem.__version__` with `pyproject.toml` via `importlib.metadata` and automated verification.
+- **Fluent API Ergonomic Helpers**: Added `Mol.from_smiles()`, `Mol.bond()`, `Mol.charge()`, `Mol.partial_charge()`, and `Mol.lone_pairs()` alongside canonical `Mol.smiles()`, `Mol.connect()`, and `Mol.set_atom()`.
+- **YAML DSL Theme Presets**: `parse_dsl()` now accepts `theme: "acs"` and `theme: "publication"` string presets in addition to custom theme mappings.
+- **Expanded Automated Test Suite**: Added `tests/test_validation.py` and `tests/test_public_api.py` covering all public APIs, rendering pathways, version synchronization, documentation snippets, and chemical validation across all 5 showcase examples.
+
+### Fixed
+- **Public API & Documentation Consistency**: Aligned every code snippet, YAML schema, and API reference signature in `README.md` and `docs/nvkchem_documentation.pdf` directly with the verified Python implementation.
+
+## [1.0.3] - 2026-12-13
+
+### Added
+- Rebranded package to **NVKChem** (`nvkchem`) with official logo, GitHub Actions CI & PyPI Trusted Publisher OIDC workflow, and documentary-style technical reference manual.
+
+## [1.0.0] - 2026-12-13
+
+### Added
+- Initial release of core ACS Document 1996 SVG renderer, zero-coordinate fluent API (`Mol`, `Scheme`, `PhaseScheme`), collision-free Bézier curved-arrow router, widest angular slot-finder, `LinearLayout`, `GridLayout`, `CycleLayout`, and YAML/text DSL.

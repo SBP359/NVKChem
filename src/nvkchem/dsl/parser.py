@@ -228,8 +228,19 @@ def parse_dsl(dsl_text: str) -> Scene:
     if not isinstance(data, dict):
         raise ValueError("DSL root must be a YAML mapping.")
 
-    theme_kwargs = data.get("theme", {}) or {}
-    theme = StyleTheme(**theme_kwargs)
+    raw_theme = data.get("theme")
+    if isinstance(raw_theme, str):
+        preset = raw_theme.strip().lower()
+        if preset == "publication":
+            theme = StyleTheme.publication()
+        elif preset in ("acs", "default"):
+            theme = StyleTheme()
+        else:
+            raise ValueError(f"Unknown theme preset {raw_theme!r}; expected 'acs' or 'publication'.")
+    elif isinstance(raw_theme, dict):
+        theme = StyleTheme(**raw_theme)
+    else:
+        theme = StyleTheme()
     title = data.get("title")
     layout_kind = str(data.get("layout", "linear")).lower()
 

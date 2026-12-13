@@ -1,10 +1,11 @@
-"""nvkchem — Programmatic ACS / ChemDraw-grade chemical reaction mechanism renderer.
+"""nvkchem — Notation & Visualization Kit for Chemistry.
 
 Public API for constructing molecules, electron-pushing arrows, brackets,
-multi-row linear flows, 2D mechanistic grids, and catalytic cycles, and
-exporting crisp publication-ready SVG, PDF, and high-DPI PNG figures.
+multi-row linear flows, 2D mechanistic grids, and catalytic cycles, validating
+chemical fidelity, and exporting crisp publication-ready SVG, PDF, and PNG.
 """
 
+from nvkchem._version import __version__
 from nvkchem.core.geometry import (
     BBox,
     CubicBezier,
@@ -24,6 +25,12 @@ from nvkchem.core.primitives import (
     SpeciesGroup,
     StyleTheme,
 )
+from nvkchem.core.validation import (
+    ValidationIssue,
+    ValidationReport,
+    validate_molecule,
+    validate_scene,
+)
 from nvkchem.dsl.parser import load_dsl_file, parse_dsl, parse_reaction_line
 from nvkchem.fluent import Mol, PhaseScheme, Scheme
 from nvkchem.layout.cycle import CycleBranch, CycleLayout
@@ -31,8 +38,6 @@ from nvkchem.layout.grid import GridLayout
 from nvkchem.layout.linear import LinearLayout
 from nvkchem.render.exporters import export_pdf, export_png, export_svg
 from nvkchem.render.svg_backend import SVGBackend, render_svg
-
-__version__ = "1.0.3"
 
 __all__ = [
     "ACS_BOND_LENGTH",
@@ -52,15 +57,17 @@ __all__ = [
     "LonePair",
     "Mol",
     "Molecule",
+    "PhaseScheme",
     "QuadraticBezier",
     "ReactionArrow",
     "SVGBackend",
     "Scene",
-    "PhaseScheme",
     "Scheme",
     "SpeciesGroup",
     "StructureMode",
     "StyleTheme",
+    "ValidationIssue",
+    "ValidationReport",
     "Vec2",
     "__version__",
     "export_pdf",
@@ -72,4 +79,6 @@ __all__ = [
     "parse_reaction_line",
     "render_svg",
     "route_curved_arrow",
+    "validate_molecule",
+    "validate_scene",
 ]
