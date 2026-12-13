@@ -2,17 +2,17 @@
 
 <img src="https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/nvkchem-logo.png" alt="NVKChem — Notation & Visualization Kit for Chemistry" width="461" />
 
-<h3>Notation &amp; Visualization Kit for Chemistry — ACS 1996 / ChemDraw-Grade Mechanisms in Code</h3>
+<h3>Notation &amp; Visualization Kit for Chemistry — A Programmable Toolkit for Chemical Structures &amp; Reaction Mechanisms</h3>
 
 <p>
-  <strong><em>Deterministic, zero-coordinate vector chemistry for researchers, educators, and AI-powered PDF pipelines.</em></strong>
+  <strong><em>Describe chemical structures and reaction mechanisms in Python or YAML. NVKChem handles the geometry and renders clean, publication-ready vector diagrams.</em></strong>
 </p>
 
 <p>
   <a href="#-why-nvkchem">Why NVKChem?</a> •
   <a href="#-rendered-showcase">Showcase</a> •
   <a href="#-quickstart-zero-coordinate-api">Quickstart</a> •
-  <a href="#-built-for-ai-pdf-generation">AI-PDF Pipelines</a> •
+  <a href="#-built-for-automated-chemistry-workflows">Automation</a> •
   <a href="#-yaml--one-line-dsl">YAML DSL</a> •
   <a href="https://github.com/SBP359/NVKChem/blob/main/docs/nvkchem_documentation.pdf">Full PDF Docs</a> •
   <a href="#-support-the-project">Support</a>
@@ -32,19 +32,20 @@
 
 ## 🎯 Why NVKChem?
 
-*Picture this:* you are building an **AI-powered study guide generator**, an automated chemistry textbook compiler, or a LaTeX/HTML-to-PDF research pipeline. You ask an LLM to generate a crisp 12-page PDF explaining *Hydroboration–Oxidation*, *Aza-Michael Cyclizations*, and *Transition-Metal Catalytic Cycles*—complete with publication-ready electron-pushing arrows.
+Chemical structures are easy to describe in chemistry—but surprisingly awkward to draw precisely in code. A molecule is more than connected atoms: a useful reaction diagram may also need curved electron-pushing arrows, lone pairs, charges, stereochemical bonds, transition-state brackets, and a layout that stays readable.
 
-**Every existing tool hits a brick wall:**
+**NVKChem makes that visual work programmable.**
 
-| Approach | What Actually Happens | Verdict |
+Write a chemical structure or mechanism using a fluent Python API or a compact YAML description. Rather than manually calculating every `(x, y)` coordinate or arranging SVG elements yourself, you describe the chemistry and the intended connections. NVKChem takes care of the geometry, placement, routing, and vector rendering.
+
+| Approach | What It Does | Where NVKChem Fits |
 | :--- | :--- | :--- |
-| **AI Image Generators** *(DALL·E, Imagen, Midjourney)* | *Hallucinated pentavalent carbons*, mangled arrows pointing into thin air, gibberish subscripts, and blurry raster pixels that fail at 300 DPI print. | ❌ Chemically broken |
-| **RDKit / SMILES Renderers** | Great for static single molecules, but *cannot draw curved electron-pushing arrows, forming dashed bonds, transition-state brackets, or catalytic cycles*. | ⚠️ Static only |
-| **ChemDraw / MarvinSketch** | Beautiful output, but trapped behind manual point-and-click GUIs—*impossible for an AI agent, Python script, or CI pipeline to generate dynamically*. | ⚠️ Not programmable |
-| **NVKChem (`nvkchem`)** | **Declarative Python + YAML → Pure, infinitely scalable ACS 1996 SVG / PDF / PNG.** Zero hallucination, zero manual `(x, y)` math, and 100% reproducible. | ✅ **Production-ready** |
+| **AI Image Generators** *(DALL·E, Imagen, Midjourney)* | Can create attractive chemistry-themed images, but generated structures and reaction details may be inaccurate or inconsistent. | NVKChem provides structured, reproducible diagrams instead of relying on generated pixels. |
+| **RDKit / SMILES Renderers** | Useful for molecular structures and 2D molecule layouts. | NVKChem adds mechanism-oriented composition: reaction arrows, electron-pushing, charges, brackets, and multi-step layouts. |
+| **ChemDraw / MarvinSketch** | Powerful visual editors for drawing and refining chemical structures. | NVKChem offers a code-first workflow that can be scripted, version-controlled, and integrated into other tools. |
+| **NVKChem (`nvkchem`)** | **Python + YAML → ACS-style chemical diagrams as SVG, with export options for PDF and PNG.** | ✅ **Programmable vector chemistry** |
 
-> *In short:* **NVKChem (*Notation & Visualization Kit for Chemistry*) gives AI agents and chemists a deterministic vector drawing board.** Instead of gambling on generative pixels for every mechanism in a PDF, an AI model simply emits 15 lines of clean `nvkchem` Python or YAML—and gets *ChemDraw-grade vector graphics* every single time.
-
+> *In short:* **NVKChem is a code-first toolkit for creating chemical structures and reaction-mechanism diagrams.** It gives chemists, educators, researchers, and developers a way to describe diagrams in Python or YAML while NVKChem handles the drawing work. It can be used on its own, inside educational or research software, or as a component in automated document and AI workflows.
 ---
 
 ## ✨ Rendered Showcase
@@ -136,11 +137,11 @@ export_svg(scheme.build(), "hydroboration_ts.svg")
 
 ---
 
-## 🤖 Built for AI PDF Generation
+## 🤖 Built for Automated Chemistry Workflows
 
-*Why is **NVKChem** a game-changer for automated PDF workflows?*
+NVKChem is not a PDF generator or an AI system. It is the chemistry-diagram layer that another application can call whenever it needs accurate, reproducible reaction graphics. Because it can produce SVG directly from Python, it fits naturally into scripts, teaching tools, research utilities, notebooks, web applications, and document-generation pipelines.
 
-When an LLM generates a chemistry revision PDF (via **WeasyPrint**, **Chromium HTML-to-PDF**, **ReportLab**, or **Typst/LaTeX**), it cannot safely invoke an image diffusion model for every reaction step—the chemistry will be wrong. With `nvkchem`, your pipeline generates **pure inline `<svg>` strings** directly in Python with zero external binaries required:
+For example, a Python application—or an AI-assisted tool that generates valid `nvkchem` input—can create a mechanism and place the resulting SVG into an HTML page or PDF workflow:
 
 ```python
 from nvkchem import render_reaction_line, render_svg
@@ -158,9 +159,10 @@ html_section = f"""
 """
 ```
 
-- **Zero External Runtime Dependencies for SVG:** Core SVG rendering uses pure Python—no LaTeX installation, no Java, no headless browser required to generate the vector file.
-- **Infinitely Sharp at Any Zoom:** Never pixelates in 300–600 DPI printouts or zoomed tablet study PDFs.
-- **100% Ink-Friendly:** Default pure-white ACS mode prints cleanly on both color and monochrome laser printers.
+- **A Diagram Engine, Not a Document Generator:** NVKChem creates the chemical graphics; your application chooses how to display, publish, or package them.
+- **Zero External Runtime Dependencies for Core SVG Rendering:** Core SVG rendering uses pure Python—no LaTeX installation, Java, or headless browser required to generate the vector file.
+- **Infinitely Sharp at Any Zoom:** SVG remains crisp in print, on screens, and inside documents.
+- **Ink-Friendly Output:** The default pure-white ACS mode is designed to print cleanly on both color and monochrome printers.
 
 ---
 
