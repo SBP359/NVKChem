@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from importlib.metadata import PackageNotFoundError, version as _pkg_version
 
-_FALLBACK_VERSION = "1.0.4"
+_FALLBACK_VERSION = "1.0.5"
 
 
 def get_version() -> str:
