@@ -17,18 +17,18 @@
   &lt;a href=&quot;#-chemical-fidelity-validation&quot;&gt;Validation&lt;/a&gt; •
   &lt;a href=&quot;https://github.com/SBP359/NVKChem/blob/main/docs/nvkchem_documentation.pdf&quot;&gt;Full PDF Docs&lt;/a&gt; •
   &lt;a href=&quot;#-support-the-project&quot;&gt;Support&lt;/a&gt;
-&lt;/p&gt;
+/p&gt;
 
-&lt;p&gt;
-  &lt;img src=&quot;https://img.shields.io/badge/Version-1.0.4-0A2240?style=flat-square&quot; alt=&quot;Version 1.0.4&quot; /&gt;
-  &lt;img src=&quot;https://img.shields.io/badge/Python-3.10%2B-0A2240?style=flat-square&amp;logo=python&amp;logoColor=white&quot; alt=&quot;Python 3.10+&quot; /&gt;
-  &lt;img src=&quot;https://img.shields.io/badge/Standard-ACS%201996-EA580C?style=flat-square&quot; alt=&quot;ACS 1996 Standard&quot; /&gt;
-  &lt;img src=&quot;https://img.shields.io/badge/Output-SVG%20%7C%20PDF%20%7C%20PNG-0F172A?style=flat-square&quot; alt=&quot;SVG PDF PNG&quot; /&gt;
-  &lt;img src=&quot;https://img.shields.io/badge/Tests-30%2F30%20Passing-16A34A?style=flat-square&quot; alt=&quot;30/30 Tests Passing&quot; /&gt;
-  &lt;img src=&quot;https://img.shields.io/badge/License-MIT-2563EB?style=flat-square&quot; alt=&quot;MIT License&quot; /&gt;
-&lt;/p&gt;
+p&gt;
+  img src=&quot;https://img.shields.io/badge/Version-1.0.4-0A2240?style=flat-square&quot; alt=&quot;Version 1.0.4&quot; /&gt;
+  img src=&quot;https://img.shields.io/badge/Python-3.10%2B-0A2240?style=flat-square&amp;logo=python&amp;logoColor=white&quot; alt=&quot;Python 3.10+&quot; /&gt;
+  img src=&quot;https://img.shields.io/badge/Standard-ACS%201996-EA580C?style=flat-square&quot; alt=&quot;ACS 1996 Standard&quot; /&gt;
+  img src=&quot;https://img.shields.io/badge/Output-SVG%20%7C%20PDF%20%7C%20PNG-0F172A?style=flat-square&quot; alt=&quot;SVG PDF PNG&quot; /&gt;
+  img src=&quot;https://img.shields.io/badge/Tests-30%2F30%20Passing-16A34A?style=flat-square&quot; alt=&quot;30/30 Tests Passing&quot; /&gt;
+  img src=&quot;https://img.shields.io/badge/License-MIT-2563EB?style=flat-square&quot; alt=&quot;MIT License&quot; /&gt;
+/p&gt;
 
-&lt;/div&gt;
+/div&gt;
 
 ---
 
