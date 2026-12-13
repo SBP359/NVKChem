@@ -2,7 +2,7 @@
 
 All notable changes to **nvkchem** are documented in this file.
 
-## [1.0.0] — 2026-12-13
+## [1.0.3] — 2026-12-13
 
 ### Added
 - **Core Geometry & Router (`nvkchem.core.geometry`)**: Immutable `Vec2` and `BBox`, cubic/quadratic Bézier primitives, widest-gap angular slot solver for lone pairs and formal charges, and obstacle-penalized collision-free curved arrow router.

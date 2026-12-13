@@ -32,7 +32,7 @@ from nvkchem.layout.linear import LinearLayout
 from nvkchem.render.exporters import export_pdf, export_png, export_svg
 from nvkchem.render.svg_backend import SVGBackend, render_svg
 
-__version__ = "1.0.0"
+__version__ = "1.0.3"
 
 __all__ = [
     "ACS_BOND_LENGTH",
