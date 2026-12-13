@@ -1,34 +1,34 @@
-<div align="center">
+&lt;div align=&quot;center&quot;&gt;
 
-<img src="assets/nvkchem-logo.png" alt="NVKChem — Notation & Visualization Kit for Chemistry" width="460" />
+&lt;img src=&quot;https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/nvkchem-logo.png&quot; alt=&quot;NVKChem — Notation &amp; Visualization Kit for Chemistry&quot; width=&quot;460&quot; /&gt;
 
-<h3>Notation &amp; Visualization Kit for Chemistry — ACS 1996 / ChemDraw-Grade Mechanisms in Code</h3>
+&lt;h3&gt;Notation &amp;amp; Visualization Kit for Chemistry — ACS 1996 / ChemDraw-Grade Mechanisms in Code&lt;/h3&gt;
 
-<p>
-  <strong><em>Deterministic, zero-coordinate vector chemistry for researchers, educators, and AI-powered PDF pipelines.</em></strong>
-</p>
+&lt;p&gt;
+  &lt;strong&gt;&lt;em&gt;Deterministic, zero-coordinate vector chemistry for researchers, educators, and AI-powered PDF pipelines.&lt;/em&gt;&lt;/strong&gt;
+&lt;/p&gt;
 
-<p>
-  <a href="#-why-nvkchem">Why NVKChem?</a> •
-  <a href="#-rendered-showcase">Showcase</a> •
-  <a href="#-quickstart-zero-coordinate-api">Quickstart</a> •
-  <a href="#-built-for-ai-pdf-generation">AI-PDF Pipelines</a> •
-  <a href="#-yaml--one-line-dsl">YAML DSL</a> •
-  <a href="#-chemical-fidelity-validation">Validation</a> •
-  <a href="docs/nvkchem_documentation.pdf">Full PDF Docs</a> •
-  <a href="#-support-the-project">Support</a>
-</p>
+&lt;p&gt;
+  &lt;a href=&quot;#-why-nvkchem&quot;&gt;Why NVKChem?&lt;/a&gt; •
+  &lt;a href=&quot;#-rendered-showcase&quot;&gt;Showcase&lt;/a&gt; •
+  &lt;a href=&quot;#-quickstart-zero-coordinate-api&quot;&gt;Quickstart&lt;/a&gt; •
+  &lt;a href=&quot;#-built-for-ai-pdf-generation&quot;&gt;AI-PDF Pipelines&lt;/a&gt; •
+  &lt;a href=&quot;#-yaml--one-line-dsl&quot;&gt;YAML DSL&lt;/a&gt; •
+  &lt;a href=&quot;#-chemical-fidelity-validation&quot;&gt;Validation&lt;/a&gt; •
+  &lt;a href=&quot;https://github.com/SBP359/NVKChem/blob/main/docs/nvkchem_documentation.pdf&quot;&gt;Full PDF Docs&lt;/a&gt; •
+  &lt;a href=&quot;#-support-the-project&quot;&gt;Support&lt;/a&gt;
+&lt;/p&gt;
 
-<p>
-  <img src="https://img.shields.io/badge/Version-1.0.4-0A2240?style=flat-square" alt="Version 1.0.4" />
-  <img src="https://img.shields.io/badge/Python-3.10%2B-0A2240?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+" />
-  <img src="https://img.shields.io/badge/Standard-ACS%201996-EA580C?style=flat-square" alt="ACS 1996 Standard" />
-  <img src="https://img.shields.io/badge/Output-SVG%20%7C%20PDF%20%7C%20PNG-0F172A?style=flat-square" alt="SVG PDF PNG" />
-  <img src="https://img.shields.io/badge/Tests-30%2F30%20Passing-16A34A?style=flat-square" alt="30/30 Tests Passing" />
-  <img src="https://img.shields.io/badge/License-MIT-2563EB?style=flat-square" alt="MIT License" />
-</p>
+&lt;p&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/Version-1.0.4-0A2240?style=flat-square&quot; alt=&quot;Version 1.0.4&quot; /&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/Python-3.10%2B-0A2240?style=flat-square&amp;logo=python&amp;logoColor=white&quot; alt=&quot;Python 3.10+&quot; /&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/Standard-ACS%201996-EA580C?style=flat-square&quot; alt=&quot;ACS 1996 Standard&quot; /&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/Output-SVG%20%7C%20PDF%20%7C%20PNG-0F172A?style=flat-square&quot; alt=&quot;SVG PDF PNG&quot; /&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/Tests-30%2F30%20Passing-16A34A?style=flat-square&quot; alt=&quot;30/30 Tests Passing&quot; /&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/License-MIT-2563EB?style=flat-square&quot; alt=&quot;MIT License&quot; /&gt;
+&lt;/p&gt;
 
-</div>
+&lt;/div&gt;
 
 ---
 
@@ -51,42 +51,42 @@
 
 ## ✨ Rendered Showcase
 
-*Every diagram below was generated directly by **NVKChem** from pure Python scripts in [`examples/`](examples/)—verified by `validate_scene()` with zero manual post-editing.*
+*Every diagram below was generated directly by **NVKChem** from pure Python scripts in [examples/](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FSBP359%2FNVKChem%2Ftree%2Fmain%2Fexamples)—verified by `validate_scene()` with zero manual post-editing.*
 
 ### 1. Hydroboration–Oxidation of 1-Methylcyclohexene *(Default Pure-White ACS Mode)*
 *Clean, box-free journal canvas featuring exact ACS 1996 bond ratios, sculpted concave crimson electron-pushing arrows with white knockout halos, progressive 7-bar hashed wedges, floating `δ+`/`δ−` dipoles, and auto-italicized stereochemical descriptors (`syn`-addition, `trans`-2-methylcyclohexanol).*
 
-<p align="center">
-  <img src="assets/04_hydroboration_oxidation.svg" alt="Hydroboration-Oxidation pure white ACS mechanism" width="100%" />
-</p>
+&lt;p align=&quot;center&quot;&gt;
+  &lt;img src=&quot;https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/04_hydroboration_oxidation.svg&quot; alt=&quot;Hydroboration-Oxidation pure white ACS mechanism&quot; width=&quot;100%&quot; /&gt;
+&lt;/p&gt;
 
 ### 2. Optional Editorial Artboard Mode (`PhaseScheme`)
 *Need textbook or presentation flair? Flip a single class from `Scheme` to `PhaseScheme` to unlock soft phase bands, numbered step badges, translucent transition-state halos, and editorial typography—while keeping pure-white journal output as the untouched default.*
 
-<p align="center">
-  <img src="assets/05_hydroboration_editorial.svg" alt="Hydroboration-Oxidation optional editorial artboard" width="100%" />
-</p>
+&lt;p align=&quot;center&quot;&gt;
+  &lt;img src=&quot;https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/05_hydroboration_editorial.svg&quot; alt=&quot;Hydroboration-Oxidation optional editorial artboard&quot; width=&quot;100%&quot; /&gt;
+&lt;/p&gt;
 
 ### 3. Aza-Michael Cyclization *(Multi-Row Linear Flow)*
 *Automatic multi-row wrapping with centered row alignment, widest-gap lone-pair placement, circled formal charges (`⊕`, `⊖`), forming dashed bonds, and equilibrium harpoons.*
 
-<p align="center">
-  <img src="assets/01_aza_michael_cyclization.svg" alt="Aza-Michael cyclization multi-row mechanism" width="100%" />
-</p>
+&lt;p align=&quot;center&quot;&gt;
+  &lt;img src=&quot;https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/01_aza_michael_cyclization.svg&quot; alt=&quot;Aza-Michael cyclization multi-row mechanism&quot; width=&quot;100%&quot; /&gt;
+&lt;/p&gt;
 
 ### 4. SiCl₄ Catalytic Cycle *(Circular Layout + Tangential Branches)*
 *Circular intermediate placement with curved arc reaction arrows, non-inflecting tangential substrate-entry and product-exit branches, square brackets, and 3D wedges.*
 
-<p align="center">
-  <img src="assets/02_catalytic_cycle_sicl4.svg" alt="SiCl4 catalytic cycle with tangential arrows" width="92%" />
-</p>
+&lt;p align=&quot;center&quot;&gt;
+  &lt;img src=&quot;https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/02_catalytic_cycle_sicl4.svg&quot; alt=&quot;SiCl4 catalytic cycle with tangential arrows&quot; width=&quot;92%&quot; /&gt;
+&lt;/p&gt;
 
 ### 5. Sₙ1 Mechanistic Box *(2D Thermodynamic Grid)*
 *Matrix `(row, col)` placement with synchronized horizontal and vertical equilibrium arrows, Lewis lone pairs, and semantic color coding.*
 
-<p align="center">
-  <img src="assets/03_sn1_mechanistic_box.svg" alt="SN1 mechanistic box 2D grid" width="92%" />
-</p>
+&lt;p align=&quot;center&quot;&gt;
+  &lt;img src=&quot;https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/03_sn1_mechanistic_box.svg&quot; alt=&quot;SN1 mechanistic box 2D grid&quot; width=&quot;92%&quot; /&gt;
+&lt;/p&gt;
 
 ---
 
@@ -264,26 +264,26 @@ nvkchem/
 
 *If **NVKChem** saved you hours of dragging arrows in ChemDraw or powered your chemistry PDFs, consider supporting its development!*
 
-<div align="center">
+&lt;div align=&quot;center&quot;&gt;
 
-<a href="https://ko-fi.com/sbp359" target="_blank">
-  <img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" />
-</a>
+&lt;a href=&quot;https://ko-fi.com/sbp359&quot; target=&quot;_blank&quot;&gt;
+  &lt;img src=&quot;https://ko-fi.com/img/githubbutton_sm.svg&quot; alt=&quot;Support me on Ko-fi&quot; /&gt;
+&lt;/a&gt;
 
-<br /><br />
+&lt;br /&gt;&lt;br /&gt;
 
-<details>
-  <summary><strong>🇮🇳 Support via UPI (India)</strong></summary>
-  <br />
-  <p>You can support directly via any UPI app (GPay, PhonePe, Paytm, BHIM):</p>
-  <p><strong>UPI ID:</strong> <code>sivasachin022@oksbi</code></p>
-</details>
+&lt;details&gt;
+  &lt;summary&gt;&lt;strong&gt;🇮🇳 Support via UPI (India)&lt;/strong&gt;&lt;/summary&gt;
+  &lt;br /&gt;
+  &lt;p&gt;You can support directly via any UPI app (GPay, PhonePe, Paytm, BHIM):&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;UPI ID:&lt;/strong&gt; &lt;code&gt;sivasachin022@oksbi&lt;/code&gt;&lt;/p&gt;
+&lt;/details&gt;
 
-</div>
+&lt;/div&gt;
 
 ---
 
-<div align="center">
-  <p>Made with ❤️ by <a href="https://github.com/SBP359"><strong>SBP359</strong></a></p>
-  <p><em>Released under the <a href="LICENSE">MIT License</a>.</em></p>
-</div>
+&lt;div align=&quot;center&quot;&gt;
+  &lt;p&gt;Made with ❤️ by &lt;a href=&quot;https://github.com/SBP359&quot;&gt;&lt;strong&gt;SBP359&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;em&gt;Released under the &lt;a href=&quot;https://github.com/SBP359/NVKChem/blob/main/LICENSE&quot;&gt;MIT License&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;
+&lt;/div&gt;
