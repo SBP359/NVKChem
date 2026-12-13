@@ -2,6 +2,10 @@
 
 All notable changes to **NVKChem** (*Notation & Visualization Kit for Chemistry*) are documented in this file.
 
+## [1.0.6] - 2026-12-13
+
+- Bumped the package release to publish distributions that do not reuse the existing PyPI 1.0.5 filenames.
+
 ## [1.0.5] - 2026-12-13
 
 - Bumped the package release so it can publish a new distribution to PyPI.

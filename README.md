@@ -20,7 +20,7 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Version-1.0.5-0A2240?style=flat-square" alt="Version 1.0.5" />
+  <img src="https://img.shields.io/badge/Version-1.0.6-0A2240?style=flat-square" alt="Version 1.0.6" />
   <img src="https://img.shields.io/badge/Python-3.10%2B-0A2240?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/Standard-ACS%201996-EA580C?style=flat-square" alt="ACS 1996 Standard" />
   <img src="https://img.shields.io/badge/Output-SVG%20%7C%20PDF%20%7C%20PNG-0F172A?style=flat-square" alt="SVG PDF PNG" />
@@ -230,10 +230,10 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 ```text
 nvkchem/
-├── pyproject.toml                   # PEP 621 package metadata (v1.0.5) & optional extras
+├── pyproject.toml                   # PEP 621 package metadata (v1.0.6) & optional extras
 ├── README.md                        # Project guide & visual showcase
 ├── docs/
-│   └── nvkchem_documentation.pdf    # Documentary Technical Reference Manual (v1.0.5)
+│   └── nvkchem_documentation.pdf    # Documentary Technical Reference Manual (v1.0.6)
 ├── assets/                          # NVKChem logo & rendered showcase SVGs
 ├── .github/workflows/               # CI test matrix & PyPI Trusted Publisher OIDC workflow
 ├── src/nvkchem/
