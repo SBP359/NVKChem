@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/nvkchem-logo.png" alt="NVKChem — Notation & Visualization Kit for Chemistry" width="461" />
+<img src="https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/nvkchem-logo.png" alt="NVKChem — Notation & Visualization Kit for Chemistry" width="461" />
 
 <h3>Notation &amp; Visualization Kit for Chemistry — ACS 1996 / ChemDraw-Grade Mechanisms in Code</h3>
 
@@ -14,7 +14,7 @@
   <a href="#-quickstart-zero-coordinate-api">Quickstart</a> •
   <a href="#-built-for-ai-pdf-generation">AI-PDF Pipelines</a> •
   <a href="#-yaml--one-line-dsl">YAML DSL</a> •
-  <a href="docs/nvkchem_documentation.pdf">Full PDF Docs</a> •
+  <a href="https://github.com/SBP359/NVKChem/blob/main/docs/nvkchem_documentation.pdf">Full PDF Docs</a> •
   <a href="#-support-the-project">Support</a>
 </p>
 
@@ -49,41 +49,41 @@
 
 ## ✨ Rendered Showcase
 
-*Every diagram below was generated directly by **NVKChem** from pure Python scripts in [`examples/`](examples/)—with zero manual post-editing in Illustrator or ChemDraw.*
+*Every diagram below was generated directly by **NVKChem** from pure Python scripts in [`examples/`](https://github.com/SBP359/NVKChem/tree/main/examples/)—with zero manual post-editing in Illustrator or ChemDraw.*
 
 ### 1. Hydroboration–Oxidation of 1-Methylcyclohexene *(Default Pure-White ACS Mode)*
 *Clean, box-free journal canvas featuring exact ACS 1996 bond ratios, sculpted concave crimson electron-pushing arrows with white knockout halos, progressive 7-bar hashed wedges, floating `δ+`/`δ−` dipoles, and auto-italicized stereochemical descriptors (`syn`-addition, `trans`-2-methylcyclohexanol).*
 
 <p align="center">
-  <img src="assets/04_hydroboration_oxidation.svg" alt="Hydroboration-Oxidation pure white ACS mechanism" width="100%" />
+  <img src="https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/04_hydroboration_oxidation.svg" alt="Hydroboration-Oxidation pure white ACS mechanism" width="100%" />
 </p>
 
 ### 2. Optional Editorial Artboard Mode (`PhaseScheme`)
 *Need textbook or presentation flair? Flip a single class from `Scheme` to `PhaseScheme` to unlock soft phase bands, numbered step badges, translucent transition-state halos, and editorial typography—while keeping pure-white journal output as the untouched default.*
 
 <p align="center">
-  <img src="assets/05_hydroboration_editorial.svg" alt="Hydroboration-Oxidation optional editorial artboard" width="100%" />
+  <img src="https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/05_hydroboration_editorial.svg" alt="Hydroboration-Oxidation optional editorial artboard" width="100%" />
 </p>
 
 ### 3. Aza-Michael Cyclization *(Multi-Row Linear Flow)*
 *Automatic multi-row wrapping with centered row alignment, widest-gap lone-pair placement, circled formal charges (`⊕`, `⊖`), forming dashed bonds, and equilibrium harpoons.*
 
 <p align="center">
-  <img src="assets/01_aza_michael_cyclization.svg" alt="Aza-Michael cyclization multi-row mechanism" width="100%" />
+  <img src="https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/01_aza_michael_cyclization.svg" alt="Aza-Michael cyclization multi-row mechanism" width="100%" />
 </p>
 
 ### 4. SiCl₄ Catalytic Cycle *(Circular Layout + Tangential Branches)*
 *Circular intermediate placement with curved arc reaction arrows, non-inflecting tangential substrate-entry and product-exit branches, square brackets, and 3D wedges.*
 
 <p align="center">
-  <img src="assets/02_catalytic_cycle_sicl4.svg" alt="SiCl4 catalytic cycle with tangential arrows" width="92%" />
+  <img src="https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/02_catalytic_cycle_sicl4.svg" alt="SiCl4 catalytic cycle with tangential arrows" width="92%" />
 </p>
 
 ### 5. Sₙ1 Mechanistic Box *(2D Thermodynamic Grid)*
 *Matrix `(row, col)` placement with synchronized horizontal and vertical equilibrium arrows, Lewis lone pairs, and semantic color coding.*
 
 <p align="center">
-  <img src="assets/03_sn1_mechanistic_box.svg" alt="SN1 mechanistic box 2D grid" width="92%" />
+  <img src="https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/03_sn1_mechanistic_box.svg" alt="SN1 mechanistic box 2D grid" width="92%" />
 </p>
 
 ---
@@ -285,5 +285,5 @@ nvkchem/
 
 <div align="center">
   <p>Made with ❤️ by <a href="https://github.com/SBP359"><strong>SBP359</strong></a></p>
-  <p><em>Released under the <a href="LICENSE">MIT License</a>.</em></p>
+  <p><em>Released under the <a href="https://github.com/SBP359/NVKChem/blob/main/LICENSE">MIT License</a>.</em></p>
 </div>
