@@ -26,6 +26,9 @@
   <img src="https://img.shields.io/badge/Output-SVG%20%7C%20PDF%20%7C%20PNG-0F172A?style=flat-square" alt="SVG PDF PNG" />
   <img src="https://img.shields.io/badge/Tests-30%2F30%20Passing-16A34A?style=flat-square" alt="30/30 Tests Passing" />
   <img src="https://img.shields.io/badge/License-MIT-2563EB?style=flat-square" alt="MIT License" />
+  <a href="https://pypi.org/project/nvkchem/">
+  <img src="https://img.shields.io/pypi/v/nvkchem?style=flat-square&color=0A2240&logo=pypi&logoColor=white" alt="PyPI Version" />
+  </a>
 </p>
 
 </div>
