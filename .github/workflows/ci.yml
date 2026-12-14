@@ -28,6 +28,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e .
 
+      - name: Verify pyproject.toml and runtime version sync
+        run: |
+          python -c "import re, pathlib, nvkchem; v = re.search(r'^version\s*=\s*\"([^\"]+)\"', pathlib.Path('pyproject.toml').read_text(), re.M).group(1); assert nvkchem.__version__ == v, f'{nvkchem.__version__} != {v}'; print('Verified version:', v)"
+
       - name: Run unit tests
         run: PYTHONPATH=src python -m unittest discover -s tests -v
 

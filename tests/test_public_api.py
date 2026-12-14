@@ -13,8 +13,10 @@ from nvkchem import (
     Mol,
     PhaseScheme,
     Scheme,
+    check_reaction_balance,
     export_svg,
     load_dsl_file,
+    molecule_formula_counts,
     parse_dsl,
     parse_reaction_line,
     render_svg,
@@ -30,7 +32,7 @@ class TestPublicAPIAndVersionSync(unittest.TestCase):
         self.assertIsNotNone(m, "version not found in pyproject.toml")
         assert m is not None
         self.assertEqual(nvkchem.__version__, m.group(1))
-        self.assertEqual(nvkchem.__version__, "1.0.6")
+        self.assertEqual(nvkchem.__version__, "1.0.7")
 
     def test_all_exports_are_importable(self) -> None:
         for sym in nvkchem.__all__:
@@ -117,10 +119,16 @@ steps:
             self.assertTrue(out_svg.exists())
             ET.fromstring(out_svg.read_text(encoding="utf-8"))
 
-    def test_parse_reaction_line_and_phase_scheme_save(self) -> None:
+    def test_parse_reaction_line_with_balance_and_phase_scheme_save(self) -> None:
         scene = parse_reaction_line("CC(=O)Cl + O -> CC(=O)O + Cl [pyridine | 0 °C]")
-        self.assertTrue(validate_scene(scene).valid)
+        self.assertTrue(validate_scene(scene, check_balance=True).valid)
         ET.fromstring(render_svg(scene))
+
+        # Verify formula helper and explicit balance checker are exported
+        counts, q = molecule_formula_counts(scene.molecules[0])
+        self.assertEqual(counts["C"], 2)
+        self.assertEqual(q, 0)
+        self.assertTrue(check_reaction_balance(scene.molecules[:2], scene.molecules[2:]).valid)
 
         m1 = Mol.ring(6, name="r1", double=[(1, 2)])
         m2 = Mol.ring(6, name="r2")

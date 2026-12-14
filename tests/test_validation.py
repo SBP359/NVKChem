@@ -1,4 +1,4 @@
-"""Automated chemical fidelity validation tests for ``nvkchem``."""
+"""Automated structural, charge-aware valence, and reaction-balance tests for ``nvkchem``."""
 
 from __future__ import annotations
 
@@ -9,13 +9,14 @@ import unittest
 
 from nvkchem import (
     AnchorRef,
-    Bracket,
     CurvedArrow,
     LinearLayout,
     Mol,
     Molecule,
     Scheme,
     SpeciesGroup,
+    check_reaction_balance,
+    parse_reaction_line,
     validate_molecule,
     validate_scene,
 )
@@ -43,9 +44,60 @@ class TestChemicalValidation(unittest.TestCase):
         self.assertFalse(rep.valid)
         self.assertTrue(any(iss.code == "VALENCE_EXCEEDED" for iss in rep.errors))
 
+    def test_rejects_neutral_trivalent_oxygen_even_without_lone_pairs(self) -> None:
+        """Finding 2: neutral trivalent O with 0 lone pairs must be rejected."""
+        mol = Molecule(name="bad_neutral_o")
+        o = mol.add_atom("O", 0.0, 0.0, charge=0, lone_pairs=0)
+        for i in range(3):
+            h = mol.add_atom("H", 40.0 * (i + 1), 20.0 * i)
+            mol.add_bond(o, h, "single")
+        rep = validate_molecule(mol)
+        self.assertFalse(rep.valid)
+        self.assertTrue(any(iss.code == "VALENCE_EXCEEDED" for iss in rep.errors))
+
+    def test_allows_charged_oxonium_ammonium_and_borohydride(self) -> None:
+        """Charge-aware valence permits H3O+, NH4+, and BH4- while rejecting neutral analogs."""
+        # H3O+ valid
+        oxonium = Molecule(name="h3o_plus")
+        o = oxonium.add_atom("O", 0.0, 0.0, charge=+1, lone_pairs=1)
+        for i in range(3):
+            h = oxonium.add_atom("H", 40.0 * (i + 1), 15.0 * i)
+            oxonium.add_bond(o, h, "single")
+        self.assertTrue(validate_molecule(oxonium).valid)
+
+        # NH4+ valid, neutral NH4 rejected
+        ammonium = Molecule(name="nh4_plus")
+        n = ammonium.add_atom("N", 0.0, 0.0, charge=+1)
+        for i in range(4):
+            h = ammonium.add_atom("H", 40.0 * (i + 1), 15.0 * i)
+            ammonium.add_bond(n, h, "single")
+        self.assertTrue(validate_molecule(ammonium).valid)
+
+        bad_n = Molecule(name="neutral_nh4")
+        n0 = bad_n.add_atom("N", 0.0, 0.0, charge=0)
+        for i in range(4):
+            h = bad_n.add_atom("H", 40.0 * (i + 1), 15.0 * i)
+            bad_n.add_bond(n0, h, "single")
+        self.assertFalse(validate_molecule(bad_n).valid)
+
+        # BH4- valid, neutral BH4 rejected
+        borohydride = Molecule(name="bh4_minus")
+        b = borohydride.add_atom("B", 0.0, 0.0, charge=-1)
+        for i in range(4):
+            h = borohydride.add_atom("H", 40.0 * (i + 1), 15.0 * i)
+            borohydride.add_bond(b, h, "single")
+        self.assertTrue(validate_molecule(borohydride).valid)
+
+        bad_b = Molecule(name="neutral_bh4")
+        b0 = bad_b.add_atom("B", 0.0, 0.0, charge=0)
+        for i in range(4):
+            h = bad_b.add_atom("H", 40.0 * (i + 1), 15.0 * i)
+            bad_b.add_bond(b0, h, "single")
+        self.assertFalse(validate_molecule(bad_b).valid)
+
     def test_rejects_first_row_octet_violation(self) -> None:
         mol = Molecule(name="bad_oxygen")
-        o = mol.add_atom("O", 0.0, 0.0, lone_pairs=2)
+        o = mol.add_atom("O", 0.0, 0.0, charge=+1, lone_pairs=2)
         for i in range(3):
             h = mol.add_atom("H", 40.0 * (i + 1), 20.0 * i)
             mol.add_bond(o, h, "single")
@@ -120,6 +172,25 @@ class TestChemicalValidation(unittest.TestCase):
         self.assertIn("ARROW_MISSING_LONE_PAIR", codes)
         self.assertIn("DEGENERATE_ARROW", codes)
 
+    def test_reaction_balance_conservation_checks(self) -> None:
+        # Balanced: CH3COCl + H2O -> CH3COOH + HCl
+        balanced = parse_reaction_line("CC(=O)Cl + O -> CC(=O)O + Cl")
+        self.assertTrue(validate_scene(balanced, check_balance=True).valid)
+
+        # Unbalanced atoms: missing HCl product
+        unbalanced_atoms = parse_reaction_line("CC(=O)Cl + O -> CC(=O)O")
+        rep_a = validate_scene(unbalanced_atoms, check_balance=True)
+        self.assertFalse(rep_a.valid)
+        self.assertTrue(any(i.code == "ATOM_IMBALANCE" for i in rep_a.errors))
+
+        # Unbalanced charge: neutral reactant -> anionic product without counterion
+        r = Molecule.from_smiles("CC(=O)O", name="r0")
+        p = Molecule.from_smiles("CC(=O)[O-]", name="p0")
+        rep_q = check_reaction_balance([r], [p])
+        self.assertFalse(rep_q.valid)
+        codes = {i.code for i in rep_q.errors}
+        self.assertIn("CHARGE_IMBALANCE", codes)
+
     def test_all_five_showcase_examples_pass_chemical_validation(self) -> None:
         repo_root = Path(__file__).resolve().parents[1]
         example_paths = sorted(glob.glob(str(repo_root / "examples" / "0*.py")))
@@ -144,6 +215,16 @@ class TestChemicalValidation(unittest.TestCase):
                 rep.valid,
                 f"{Path(ex_path).name} failed validation: {rep.errors}",
             )
+
+
+
+    def test_detects_overlapping_visible_labels_as_warning(self) -> None:
+        mol = Molecule(name="crowded")
+        mol.add_atom("OH", 0.0, 0.0)
+        mol.add_atom("NH2", 4.0, 0.0)
+        scene = LinearLayout().add_step(SpeciesGroup(id="s1", molecules=[mol])).build()
+        rep = validate_scene(scene)
+        self.assertTrue(any(w.code == "LABEL_OVERLAP" for w in rep.warnings))
 
 
 if __name__ == "__main__":

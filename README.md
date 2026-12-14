@@ -2,10 +2,10 @@
 
 <img src="https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/nvkchem-logo.png" alt="NVKChem — Notation &amp; Visualization Kit for Chemistry" width="460" />
 
-<h3>Notation &amp; Visualization Kit for Chemistry — ACS 1996 / ChemDraw-Grade Mechanisms in Code</h3>
+<h3>Notation &amp; Visualization Kit for Chemistry — ACS 1996-Styled Vector Mechanisms in Code</h3>
 
 <p>
-  <strong><em>Deterministic, zero-coordinate vector chemistry for researchers, educators, and AI-powered PDF pipelines.</em></strong>
+  <strong><em>Deterministic, zero-coordinate vector chemistry for research figures, lecture material, and AI-powered PDF pipelines.</em></strong>
 </p>
 
 <p>
@@ -14,17 +14,17 @@
   <a href="#-quickstart-zero-coordinate-api">Quickstart</a> •
   <a href="#-built-for-ai-pdf-generation">AI-PDF Pipelines</a> •
   <a href="#-yaml--one-line-dsl">YAML DSL</a> •
-  <a href="#-chemical-fidelity-validation">Validation</a> •
+  <a href="#-structural-validation--scientific-scope">Validation &amp; Scope</a> •
   <a href="https://github.com/SBP359/NVKChem/blob/main/docs/nvkchem_documentation.pdf">Full PDF Docs</a> •
   <a href="#-support-the-project">Support</a>
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Version-1.0.6-0A2240?style=flat-square" alt="Version 1.0.6" />
+  <img src="https://img.shields.io/badge/Version-1.0.7-0A2240?style=flat-square" alt="Version 1.0.7" />
   <img src="https://img.shields.io/badge/Python-3.10%2B-0A2240?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/Standard-ACS%201996-EA580C?style=flat-square" alt="ACS 1996 Standard" />
   <img src="https://img.shields.io/badge/Output-SVG%20%7C%20PDF%20%7C%20PNG-0F172A?style=flat-square" alt="SVG PDF PNG" />
-  <img src="https://img.shields.io/badge/Tests-30%2F30%20Passing-16A34A?style=flat-square" alt="30/30 Tests Passing" />
+  <img src="https://img.shields.io/badge/Tests-43%20Unit%20Tests-16A34A?style=flat-square" alt="43 Unit Tests" />
   <img src="https://img.shields.io/badge/License-MIT-2563EB?style=flat-square" alt="MIT License" />
 </p>
 
@@ -34,7 +34,7 @@
 
 ## 🎯 Why NVKChem?
 
-*Picture this:* you are building an **AI-powered study guide generator**, an automated chemistry textbook compiler, or a LaTeX/HTML-to-PDF research pipeline. You ask an LLM to generate a crisp 12-page PDF explaining *Hydroboration–Oxidation*, *Aza-Michael Cyclizations*, and *Transition-Metal Catalytic Cycles*—complete with publication-ready electron-pushing arrows.
+*Picture this:* you are building an **AI-powered study guide generator**, a supplementary reaction scheme pipeline, or a LaTeX/HTML-to-PDF research notebook covering *Hydroboration–Oxidation*, *Aza-Michael Cyclizations*, *Electrophilic Aromatic Substitution*, and *Transition-Metal Catalytic Cycles*—complete with curved electron-pushing arrows.
 
 **Every existing tool hits a brick wall:**
 
@@ -42,19 +42,19 @@
 | :--- | :--- | :--- |
 | **AI Image Generators** *(DALL·E, Imagen, Midjourney)* | *Hallucinated pentavalent carbons*, mangled arrows pointing into thin air, gibberish subscripts, and blurry raster pixels that fail at 300 DPI print. | ❌ Chemically broken |
 | **RDKit / SMILES Renderers** | Great for static single molecules, but *cannot draw curved electron-pushing arrows, forming dashed bonds, transition-state brackets, or catalytic cycles*. | ⚠️ Static only |
-| **ChemDraw / MarvinSketch** | Beautiful output, but trapped behind manual point-and-click GUIs—*impossible for an AI agent, Python script, or CI pipeline to generate dynamically*. | ⚠️ Not programmable |
-| **NVKChem (`nvkchem`)** | **Declarative Python + YAML → Validated, infinitely scalable ACS 1996 SVG / PDF / PNG.** Zero hallucination, zero manual `(x, y)` math, and 100% reproducible. | ✅ **Production-ready** |
+| **ChemDraw / MarvinSketch** | Industry-standard GUI output, but manual point-and-click workflows—*difficult for an AI agent, Python script, or CI pipeline to generate programmatically*. | ⚠️ Not programmable |
+| **NVKChem (`nvkchem`)** | **Declarative Python + YAML → Structurally validated, infinitely scalable ACS 1996-styled SVG / PDF / PNG.** Deterministic geometry, zero manual `(x, y)` math, and reproducible code. | ✅ **Programmatic vector workflow** |
 
-> *In short:* **NVKChem (*Notation & Visualization Kit for Chemistry*) gives AI agents and chemists a deterministic, chemically validated vector drawing board.** Instead of gambling on generative pixels for every mechanism in a PDF, an AI model simply emits clean `nvkchem` Python or YAML—and gets *ChemDraw-grade vector graphics* every single time.
+> *Note on Scientific Publication:* NVKChem's SVG-first architecture (with optional vector PDF and high-DPI PNG export) is designed for research figures, supplementary schemes, lecture material, and scientific documentation. **Vector output alone does not replace peer review:** bond geometry, stereochemical conventions, typography, arrow placement, and chemical accuracy should always be independently reviewed by a chemist before journal submission.
 
 ---
 
 ## ✨ Rendered Showcase
 
-*Every diagram below was generated directly by **NVKChem** from pure Python scripts in [examples/](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FSBP359%2FNVKChem%2Ftree%2Fmain%2Fexamples)—verified by `validate_scene()` with zero manual post-editing.*
+*Every diagram below was generated directly by **NVKChem** from pure Python scripts in [examples/](https://github.com/SBP359/NVKChem/tree/main/examples)—checked by `validate_scene()` with zero manual post-editing.*
 
 ### 1. Hydroboration–Oxidation of 1-Methylcyclohexene *(Default Pure-White ACS Mode)*
-*Clean, box-free journal canvas featuring exact ACS 1996 bond ratios, sculpted concave crimson electron-pushing arrows with white knockout halos, progressive 7-bar hashed wedges, floating `δ+`/`δ−` dipoles, and auto-italicized stereochemical descriptors (`syn`-addition, `trans`-2-methylcyclohexanol).*
+*Clean, box-free journal canvas featuring ACS 1996 bond proportions, sculpted concave crimson electron-pushing arrows with white knockout halos, progressive 7-bar hashed wedges, floating `δ+`/`δ−` dipoles, and auto-italicized stereochemical descriptors (`syn`-addition, `trans`-2-methylcyclohexanol).*
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/SBP359/NVKChem/main/assets/04_hydroboration_oxidation.svg" alt="Hydroboration-Oxidation pure white ACS mechanism" width="100%" />
@@ -116,7 +116,7 @@ ts = (
     .partial_charge("B", "δ-")
 )
 
-# 3. Compose, validate chemical fidelity, and export a pure-white ACS SVG
+# 3. Compose, run structural/valence validation, and export a pure-white ACS SVG
 scheme = (
     Scheme("Hydroboration Transition State")
     .step(alkene, note="1-methylcyclohexene")
@@ -132,8 +132,8 @@ export_svg(scene, "hydroboration_ts.svg")
 
 | Feature | `Scheme` *(Default)* | `PhaseScheme` *(Optional)* |
 | :--- | :--- | :--- |
-| **Canvas & Background** | Pure `#FFFFFF` journal canvas, zero boxes or frames | Soft artboard card with subtle drop shadow & header bar |
-| **Best Used For** | *JACS / ACS manuscripts, exams, black-and-white print PDFs, LaTeX* | *Textbooks, lecture slides, visual study guides, posters* |
+| **Canvas & Background** | Pure `#FFFFFF` canvas, zero boxes or frames | Soft artboard card with subtle drop shadow & header bar |
+| **Best Used For** | *Research figures, supplementary schemes, exams, black-and-white print PDFs, LaTeX* | *Textbooks, lecture slides, visual study guides, posters* |
 | **Partial Charges (`δ+`/`δ−`)** | Crisp unboxed floating labels | Optional high-contrast tinted pills |
 | **Step Grouping** | Clean centered multi-row wrapping | Color-coded Phase I / Phase II bands & numbered badges |
 
@@ -141,23 +141,23 @@ export_svg(scene, "hydroboration_ts.svg")
 
 ## 🤖 Built for AI PDF Generation
 
-*Why is **NVKChem** a game-changer for automated PDF workflows?*
+*Why is **NVKChem** useful for automated PDF workflows?*
 
 When an LLM generates a chemistry revision PDF (via **WeasyPrint**, **Chromium HTML-to-PDF**, **ReportLab**, or **Typst/LaTeX**), it cannot safely invoke an image diffusion model for every reaction step—the chemistry will be wrong. With `nvkchem`, your pipeline generates **pure inline `<svg>` strings** directly in Python with zero external binaries required:
 
 ```python
 from nvkchem import parse_reaction_line, render_svg, validate_scene
 
-# 1. Generate and validate a deterministic vector SVG from a one-line SMILES equation
-scene = parse_reaction_line("CC(=O)Cl + O -> CC(=O)O + Cl [pyridine | 0 °C]")
-assert validate_scene(scene).valid
+# 1. Generate and check a balanced one-line SMILES equation (including aromatic rings & ions)
+scene = parse_reaction_line("c1ccccc1 + [N+](=O)=O -> c1ccccc1[N+](=O)[O-] + [H+] [HNO3 / H2SO4 | 50 °C]")
+assert validate_scene(scene, check_balance=True).valid
 svg_markup = render_svg(scene)
 
 # 2. Drop directly into an HTML-to-PDF / WeasyPrint / Markdown report
 html_section = f"""
 <figure class="mechanism-card">
   {svg_markup}
-  <figcaption>Figure 1. Acyl chloride hydrolysis in pyridine.</figcaption>
+  <figcaption>Figure 1. Electrophilic nitration of benzene.</figcaption>
 </figure>
 """
 ```
@@ -166,7 +166,7 @@ html_section = f"""
 
 ## 📝 YAML & One-Line DSL
 
-Prefer configuration files or ultra-compact notation? **NVKChem** includes a built-in declarative YAML parser (`parse_dsl`, `load_dsl_file`) and a one-line reaction shorthand (`parse_reaction_line`):
+Prefer configuration files or ultra-compact notation? **NVKChem** includes a built-in declarative YAML parser (`parse_dsl`, `load_dsl_file`) and a bracket-aware one-line reaction shorthand (`parse_reaction_line`):
 
 ```yaml
 layout: linear
@@ -198,14 +198,16 @@ export_svg(scene, "acyl_hydrolysis.svg")
 
 ---
 
-## 🧪 Chemical Fidelity Validation
+## 🧪 Structural Validation & Scientific Scope
 
-Every molecule and compiled reaction `Scene` can be verified programmatically before export using `validate_molecule()` and `validate_scene()`:
+Every molecule and compiled reaction `Scene` can be checked programmatically before export using `validate_molecule()`, `validate_scene()`, and `check_reaction_balance()`:
 
-- **Valence & Octet Checks:** Flags impossible pentavalent carbons, divalent hydrogens, and first-row octet violations while supporting hypercoordinate main-group intermediates (e.g., `Si(V)` silicates) and fractional forming/cleaving transition-state bonds inside `‡` brackets.
-- **Formal Charge & Lone-Pair Sanity:** Validates plausible integer formal charges and lone-pair counts.
-- **Electron-Flow Integrity:** Verifies every `CurvedArrow` references valid molecules, atoms, bonds, and existing lone-pair slots with non-degenerate endpoints.
-- **Intermediate Geometry:** Detects duplicate bonds, zero-length bonds, and colliding atom coordinates.
+- **Charge-Aware Valence & Octet Checks:** Flags impossible neutral hypervalent atoms (e.g., pentavalent neutral carbon, **neutral trivalent oxygen even without lone pairs**, neutral tetravalent nitrogen/boron, divalent hydrogen) and first-row octet violations, while supporting valid charged species (`H3O+`, `NH4+`, `BH4-`, `R-NO2`), IUPAC neutral dative coordination bonds, hypercoordinate `Si(V/VI)` intermediates, aromatic bonds (`bond_order = 1.5`), and fractional `‡` transition-state bonds.
+- **Aromatic Bond Handling:** RDKit SMILES parsing cleanly Kekulizes standard aromatic rings (benzene, nitrobenzene, phenol, pyridine) and maps any remaining non-kekulizable aromatic edge to the dedicated `"aromatic"` bond type (solid outer + ring-inward dashed inner bond) rather than `"double"`.
+- **Electron-Flow Anchor & Geometry Integrity:** Verifies every `CurvedArrow` references valid molecules, atoms, bonds, and existing lone-pair slots with non-degenerate endpoints, and detects duplicate bonds, zero-length bonds, and colliding atom coordinates.
+- **Optional Atom & Charge Conservation (`check_balance=True`):** Compares element counts (explicit + inferred implicit H) and net formal charge across reactants and products via `check_reaction_balance()` or `validate_scene(scene, check_balance=True)`.
+
+> **What NVKChem Does *Not* Guarantee:** `validate_scene()` checks structural, valence, octet, anchor, and optional stoichiometric consistency on the graph it receives. It does **not** independently establish that a proposed reaction is chemically feasible, that the selected mechanism is scientifically correct, that proposed intermediates are appropriate, or that stereochemical outcomes are valid.
 
 ---
 
@@ -220,7 +222,7 @@ git clone https://github.com/SBP359/NVKChem.git
 cd NVKChem
 pip install -e ".[all]"
 
-# Run the full automated test suite (30 unit tests)
+# Run the full automated test suite (43 unit tests, including aromatic & fallback coverage)
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
@@ -230,21 +232,21 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 ```text
 nvkchem/
-├── pyproject.toml                   # PEP 621 package metadata (v1.0.6) & optional extras
+├── pyproject.toml                   # PEP 621 package metadata (v1.0.7) & optional extras
 ├── README.md                        # Project guide & visual showcase
 ├── docs/
-│   └── nvkchem_documentation.pdf    # Documentary Technical Reference Manual (v1.0.6)
+│   └── nvkchem_documentation.pdf    # Documentary Technical Reference Manual (v1.0.7)
 ├── assets/                          # NVKChem logo & rendered showcase SVGs
-├── .github/workflows/               # CI test matrix & PyPI Trusted Publisher OIDC workflow
+├── .github/workflows/               # CI test matrix, version-sync guard & PyPI OIDC workflow
 ├── src/nvkchem/
-│   ├── __init__.py                  # Synchronized public API exports
+│   ├── __init__.py                  # Synchronized public API exports (43 symbols)
 │   ├── _version.py                  # Single-source runtime version resolution
 │   ├── fluent.py                    # Zero-coordinate Mol, Scheme & PhaseScheme builders
 │   ├── core/
 │   │   ├── geometry.py              # Vec2, BBox, widest-slot finder & Bézier collision router
-│   │   ├── molecule.py              # Atom, Bond, LonePair, RDKit + fallback SMILES bridge
+│   │   ├── molecule.py              # Atom, Bond, LonePair, Kekulized RDKit + aromatic fallback
 │   │   ├── primitives.py            # CurvedArrow, ReactionArrow, Bracket, StyleTheme, Scene
-│   │   └── validation.py            # Chemical fidelity validator (valence, octet, electron flow)
+│   │   └── validation.py            # Charge-aware valence, octet, anchor & balance checks
 │   ├── layout/
 │   │   ├── linear.py                # Centered multi-row wrapping reaction flow
 │   │   ├── grid.py                  # 2D mechanistic box with horizontal & vertical arrows
@@ -252,10 +254,10 @@ nvkchem/
 │   ├── dsl/
 │   │   └── parser.py                # YAML DSL (parse_dsl, load_dsl_file) & parse_reaction_line
 │   └── render/
-│       ├── svg_backend.py           # Pure-Python ACS 1996 SVG renderer
+│       ├── svg_backend.py           # Pure-Python ACS 1996 SVG renderer (incl. aromatic bonds)
 │       └── exporters.py             # SVG, high-DPI PNG & PDF export utilities
-├── examples/                        # 5 runnable publication-grade mechanism scripts
-└── tests/                           # 30 unit tests (geometry, layouts, fluent, API, validation)
+├── examples/                        # 5 runnable mechanism scripts
+└── tests/                           # 43 unit tests (geometry, layouts, fluent, API, validation, fallback)
 ```
 
 ---

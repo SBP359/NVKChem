@@ -356,15 +356,36 @@ def parse_reaction_line(
     lhs_str = body[: arrow_match.start()].strip()
     rhs_str = body[arrow_match.end() :].strip()
 
+    def _split_species(side: str) -> list[str]:
+        parts: list[str] = []
+        buf: list[str] = []
+        depth = 0
+        for ch in side:
+            if ch == "[":
+                depth += 1
+                buf.append(ch)
+            elif ch == "]":
+                depth = max(0, depth - 1)
+                buf.append(ch)
+            elif ch == "+" and depth == 0:
+                part = "".join(buf).strip()
+                if part:
+                    parts.append(part)
+                buf = []
+            else:
+                buf.append(ch)
+        tail = "".join(buf).strip()
+        if tail:
+            parts.append(tail)
+        return parts
+
     lhs_mols = [
-        Molecule.from_smiles(s.strip(), name=f"r{i}")
-        for i, s in enumerate(lhs_str.split("+"))
-        if s.strip()
+        Molecule.from_smiles(s, name=f"r{i}")
+        for i, s in enumerate(_split_species(lhs_str))
     ]
     rhs_mols = [
-        Molecule.from_smiles(s.strip(), name=f"p{i}")
-        for i, s in enumerate(rhs_str.split("+"))
-        if s.strip()
+        Molecule.from_smiles(s, name=f"p{i}")
+        for i, s in enumerate(_split_species(rhs_str))
     ]
 
     layout = LinearLayout(theme=theme, title=title)

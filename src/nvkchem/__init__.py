@@ -1,8 +1,9 @@
 """nvkchem — Notation & Visualization Kit for Chemistry.
 
 Public API for constructing molecules, electron-pushing arrows, brackets,
-multi-row linear flows, 2D mechanistic grids, and catalytic cycles, validating
-chemical fidelity, and exporting crisp publication-ready SVG, PDF, and PNG.
+multi-row linear flows, 2D mechanistic grids, and catalytic cycles, running
+structural, charge-aware valence, and optional atom/charge conservation checks,
+and exporting crisp ACS 1996-styled SVG, PDF, and PNG.
 """
 
 from nvkchem._version import __version__
@@ -28,6 +29,8 @@ from nvkchem.core.primitives import (
 from nvkchem.core.validation import (
     ValidationIssue,
     ValidationReport,
+    check_reaction_balance,
+    molecule_formula_counts,
     validate_molecule,
     validate_scene,
 )
@@ -70,11 +73,13 @@ __all__ = [
     "ValidationReport",
     "Vec2",
     "__version__",
+    "check_reaction_balance",
     "export_pdf",
     "export_png",
     "export_svg",
     "find_widest_angular_slots",
     "load_dsl_file",
+    "molecule_formula_counts",
     "parse_dsl",
     "parse_reaction_line",
     "render_svg",

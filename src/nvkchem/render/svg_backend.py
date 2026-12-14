@@ -199,19 +199,32 @@ class SVGBackend:
         weight = ' font-weight="700"' if bold else (' font-weight="500"' if medium else "")
         style = ' font-style="italic"' if italic else ""
         ls = f' letter-spacing="{letter_spacing:.2f}"' if letter_spacing else ""
-        halo_attr = (
-            ' paint-order="stroke" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round"'
-            if halo
-            else ""
-        )
         tspans = format_chemical_tspans(text, font_size)
-        return (
-            f'<text x="{pos.x:.2f}" y="{pos.y:.2f}" '
+        # Use explicit SVG 1.1 alphabetic baseline offset instead of
+        # dominant-baseline="central" so CairoSVG / librsvg / Inkscape PDF
+        # exports align subscripts and atom labels consistently with browsers.
+        if dominant_baseline == "central":
+            y_val = pos.y + font_size * 0.35
+            db_attr = ""
+        else:
+            y_val = pos.y
+            db_attr = f' dominant-baseline="{dominant_baseline}"'
+        common = (
+            f'x="{pos.x:.2f}" y="{y_val:.2f}" '
             f'font-family="{escape(self.theme.font_family)}" '
-            f'font-size="{font_size:.2f}" fill="{escape(color)}" '
-            f'text-anchor="{anchor}" dominant-baseline="{dominant_baseline}"'
-            f"{weight}{style}{ls}{halo_attr}>{tspans}</text>"
+            f'font-size="{font_size:.2f}" text-anchor="{anchor}"'
+            f"{db_attr}{weight}{style}{ls}"
         )
+        fg = f'<text {common} fill="{escape(color)}">{tspans}</text>'
+        if not halo:
+            return fg
+        # Two-pass SVG 1.1 knockout halo (avoids SVG2 paint-order="stroke",
+        # which CairoSVG ignores and otherwise paints white over dark labels).
+        bg = (
+            f'<text {common} fill="none" stroke="#FFFFFF" '
+            f'stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">{tspans}</text>'
+        )
+        return f"{bg}{fg}"
 
     def _render_bond(
         self,
@@ -280,6 +293,31 @@ class SVGBackend:
                     f'<line x1="{q1.x:.2f}" y1="{q1.y:.2f}" x2="{q2.x:.2f}" y2="{q2.y:.2f}" '
                     f'stroke="{color}" stroke-width="{sw * 0.92:.2f}" stroke-linecap="round"/>'
                 )
+        elif bt == "aromatic":
+            # Solid outer bond + ring-inward dashed inner bond (ACS delocalized representation)
+            gap = self.theme.double_bond_gap * 0.88
+            rc = ring_centers.get((bond.a1, bond.a2))
+            if bond.double_side == "left":
+                side_sign = 1.0
+            elif bond.double_side == "right":
+                side_sign = -1.0
+            elif rc is not None:
+                mid = p1.lerp(p2, 0.5)
+                side_sign = 1.0 if (rc - mid).dot(perp) >= 0.0 else -1.0
+            else:
+                side_sign = 1.0
+            elems.append(
+                f'<line x1="{p1.x:.2f}" y1="{p1.y:.2f}" x2="{p2.x:.2f}" y2="{p2.y:.2f}" '
+                f'stroke="{color}" stroke-width="{sw:.2f}" stroke-linecap="round"/>'
+            )
+            inset = min(length * 0.16, 6.0)
+            off = perp * (gap * side_sign)
+            q1 = p1 + unit * inset + off
+            q2 = p2 - unit * inset + off
+            elems.append(
+                f'<line x1="{q1.x:.2f}" y1="{q1.y:.2f}" x2="{q2.x:.2f}" y2="{q2.y:.2f}" '
+                f'stroke="{color}" stroke-width="{sw * 0.88:.2f}" stroke-dasharray="3.6,2.8" stroke-linecap="round"/>'
+            )
         elif bt == "triple":
             gap = self.theme.double_bond_gap * 0.82
             for sgn in (-1.0, 0.0, 1.0):

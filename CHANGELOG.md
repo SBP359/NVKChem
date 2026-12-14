@@ -2,6 +2,27 @@
 
 All notable changes to **NVKChem** (*Notation & Visualization Kit for Chemistry*) are documented in this file.
 
+## [1.0.7] - 2026-12-14
+
+### Fixed
+- **Aromatic Bond Representation (`nvkchem.core.molecule`, `nvkchem.render.svg_backend`)**:
+  - Removed the `Chem.BondType.AROMATIC: "double"` mapping in the RDKit SMILES bridge. RDKit molecules are now cleanly Kekulized (`Chem.Kekulize(rd_mol, clearAromaticFlags=False)`) so benzene, nitrobenzene, phenol, and pyridine receive true alternating single/double bonds, while any remaining non-kekulizable aromatic edge maps to the new first-class `"aromatic"` `BondType` (bond order `1.5`).
+  - Updated `_parse_smiles_fallback()` to emit `"aromatic"` bonds across aromatic ring atoms and ring closures (replacing the earlier `idx % 2 == 1` heuristic) and to account for aromatic bond order `1.5` during implicit-H inference.
+  - Added ACS delocalized `"aromatic"` bond rendering (solid outer bond + ring-inward dashed inner bond) in `SVGBackend`.
+  - Fixed `parse_reaction_line()` to split co-reactants with bracket awareness so charged SMILES such as `[N+](=O)=O`, `[NH4+]`, and `[H+]` are preserved cleanly.
+- **Charge-Aware Valence & Octet Validation (`nvkchem.core.validation`)**:
+  - Replaced simplified neutral valence limits with charge-aware `_max_valence(symbol, charge)` rules—neutral trivalent oxygen (`O`, charge `0`) is now strictly rejected even when zero lone pairs are supplied, while valid charged species (`H3O+`, `NH4+`, `BH4-`, `R-NO2`) and IUPAC neutral dative coordination bonds pass cleanly.
+- **CairoSVG / PDF Export Compatibility (`nvkchem.render.svg_backend`)**: Replaced SVG2 `paint-order="stroke"` with a universal SVG 1.1 two-pass knockout halo and explicit baseline offsets (removing `dominant-baseline="central"`) so `export_pdf()` and `export_png()` preserve dark atom labels and crisp subscripts across CairoSVG, librsvg, and Inkscape.
+- **Strict Pure-Python SMILES Fallback (`nvkchem.core.molecule`)**: Now raises `ValueError` on unclosed rings (e.g., `C1CC`), unmatched parentheses, dangling/consecutive bond symbols, and invalid tokens; added disconnected `.` fragment support (e.g., `CC=O.CC=O`) with non-overlapping side-by-side layout.
+- **Visual Overlap Warnings (`nvkchem.core.validation`)**: `validate_scene()` now reports `LABEL_OVERLAP` and `ARROWHEAD_OVERLAP` warnings when visible atom labels collide or a curved arrow lands inside an unrelated label.
+- **Version Synchronization & CI Guard**:
+  - Synchronized `pyproject.toml`, `src/nvkchem/_version.py`, `README.md`, `CHANGELOG.md`, `tests/test_public_api.py`, and `docs/nvkchem_documentation.pdf` to `1.0.7`, and added an explicit `pyproject.toml` vs. `nvkchem.__version__` verification step to `.github/workflows/ci.yml`.
+
+### Added
+- **Optional Atom & Formal-Charge Conservation Checks**: Added `molecule_formula_counts()`, `check_reaction_balance()`, and `validate_scene(scene, check_balance=True)` to detect reactant-vs-product atom-count (`ATOM_IMBALANCE`) and net formal-charge (`CHARGE_IMBALANCE`) mismatches in reaction equations.
+- **Aromatic & SMILES Fallback Test Suite (`tests/test_smiles_fallback.py`)**: Added dedicated tests for benzene, nitrobenzene, phenol, pyridine, electrophilic aromatic substitution (`c1ccccc1 + [N+](=O)=O -> c1ccccc1[N+](=O)[O-] + [H+]`), ring closures, charged brackets, stereochemical markers, and optional RDKit differential parity checks (`43` total unit tests).
+- **Explicit Validation & Publication Scope Documentation**: Clarified in docstrings, `README.md`, and the Technical Reference PDF what NVKChem validates (structure, charge-aware valence, octet, arrow anchors, and optional atom/charge conservation) versus what requires independent scientific and visual review (chemical feasibility, mechanism selection, intermediate appropriateness, stereochemical conventions, and journal typography).
+
 ## [1.0.6] - 2026-12-13
 
 - Bumped the package release to publish distributions that do not reuse the existing PyPI 1.0.5 filenames.

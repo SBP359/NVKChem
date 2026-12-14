@@ -88,5 +88,16 @@ steps:
             self.assertTrue(root.tag.endswith("svg"), msg=f"{filename} did not produce valid SVG")
 
 
+
+    def test_svg_uses_cairosvg_safe_two_pass_halo_without_paint_order(self) -> None:
+        """PDF/PNG export safety: never emit SVG2 paint-order or dominant-baseline=central."""
+        scene = parse_reaction_line("CC(=O)Cl + O -> CC(=O)O + Cl")
+        svg = render_svg(scene)
+        ET.fromstring(svg)
+        self.assertNotIn("paint-order", svg)
+        self.assertNotIn('dominant-baseline="central"', svg)
+        self.assertIn('fill="none" stroke="#FFFFFF"', svg)
+
+
 if __name__ == "__main__":
     unittest.main()

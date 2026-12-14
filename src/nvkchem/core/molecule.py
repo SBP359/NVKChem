@@ -24,6 +24,7 @@ BondType = Literal[
     "single",
     "double",
     "triple",
+    "aromatic",
     "wedge",
     "hash",
     "wavy",
@@ -774,6 +775,13 @@ class Molecule:
                 rd_mol = Chem.MolFromSmarts(smiles)
             if rd_mol is None:
                 raise ValueError(f"RDKit could not parse SMILES/SMARTS: {smiles!r}")
+            # Kekulize aromatic rings so standard Kekule structures (e.g. benzene,
+            # nitrobenzene, phenol) receive true alternating single/double bonds;
+            # any remaining non-kekulizable aromatic bond maps to "aromatic" (never "double").
+            try:
+                Chem.Kekulize(rd_mol, clearAromaticFlags=False)
+            except Exception:
+                pass
             AllChem.Compute2DCoords(rd_mol)
             conf = rd_mol.GetConformer()
             mol = cls(
@@ -799,7 +807,7 @@ class Molecule:
                 Chem.BondType.SINGLE: "single",
                 Chem.BondType.DOUBLE: "double",
                 Chem.BondType.TRIPLE: "triple",
-                Chem.BondType.AROMATIC: "double",
+                Chem.BondType.AROMATIC: "aromatic",
             }
             for rd_bond in rd_mol.GetBonds():
                 bt: BondType = bond_map.get(rd_bond.GetBondType(), "single")  # type: ignore[assignment]
@@ -824,7 +832,7 @@ class Molecule:
 # ---------------------------------------------------------------------------
 
 _SMILES_TOKEN_RE = re.compile(
-    r"(\[[^\]]+\]|Br|Cl|Si|Se|[BCNOPSFIbcnops]|[=#\-/\\()]|\d)"
+    r"(\[[^\]]+\]|Br|Cl|Si|Se|[BCNOPSFIbcnops]|[=#\-/\\().]|%\d\d|\d)"
 )
 
 
@@ -858,58 +866,103 @@ def _parse_smiles_fallback(
     annotation_color: str | None,
 ) -> Molecule:
     """Lightweight pure-Python SMILES parser + deterministic 2D coordinate layout."""
-    tokens = _SMILES_TOKEN_RE.findall(smiles.strip())
-    if not tokens:
-        raise ValueError(f"Could not parse SMILES string: {smiles!r}")
+    cleaned = smiles.strip()
+    if not cleaned:
+        raise ValueError(f"Empty SMILES string: {smiles!r}")
+    tokens = _SMILES_TOKEN_RE.findall(cleaned)
+    if not tokens or "".join(tokens) != cleaned:
+        raise ValueError(f"Invalid or unsupported syntax in SMILES string: {smiles!r}")
 
-    atoms_meta: list[tuple[str, int, int]] = []  # (symbol, charge, explicit_h)
+    atoms_meta: list[tuple[str, int, int, bool]] = []  # (symbol, charge, explicit_h, is_bracketed)
     bonds_meta: list[tuple[int, int, BondType]] = []
     stack: list[int] = []
-    ring_open: dict[str, tuple[int, BondType]] = {}
+    ring_open: dict[str, tuple[int, BondType | None]] = {}
     prev_atom: int | None = None
-    pending_bond: BondType = "single"
+    pending_bond: BondType | None = None
     aromatic_flags: list[bool] = []
 
     for tok in tokens:
-        if tok == "(":
-            if prev_atom is not None:
-                stack.append(prev_atom)
-        elif tok == ")":
-            if stack:
-                prev_atom = stack.pop()
-        elif tok == "=":
-            pending_bond = "double"
-        elif tok == "#":
-            pending_bond = "triple"
-        elif tok in ("-", "/", "\\"):
-            pending_bond = "single"
-        elif tok.isdigit():
+        if tok == ".":
+            if pending_bond is not None:
+                raise ValueError(f"Dangling bond before '.' in SMILES: {smiles!r}")
+            prev_atom = None
+            pending_bond = None
+        elif tok == "(":
             if prev_atom is None:
-                continue
+                raise ValueError(f"Branch '(' without preceding atom in SMILES: {smiles!r}")
+            stack.append(prev_atom)
+        elif tok == ")":
+            if not stack:
+                raise ValueError(f"Unmatched closing ')' in SMILES: {smiles!r}")
+            if pending_bond is not None:
+                raise ValueError(f"Dangling bond before ')' in SMILES: {smiles!r}")
+            prev_atom = stack.pop()
+        elif tok in ("=", "#", "-", "/", "\\"):
+            if prev_atom is None or pending_bond is not None:
+                raise ValueError(f"Unexpected bond symbol {tok!r} in SMILES: {smiles!r}")
+            if tok == "=":
+                pending_bond = "double"
+            elif tok == "#":
+                pending_bond = "triple"
+            else:
+                pending_bond = "single"
+        elif tok.isdigit() or tok.startswith("%"):
+            if prev_atom is None:
+                raise ValueError(f"Ring closure {tok!r} without preceding atom in SMILES: {smiles!r}")
             if tok in ring_open:
                 other_idx, open_bt = ring_open.pop(tok)
-                bt = pending_bond if pending_bond != "single" else open_bt
+                if other_idx == prev_atom:
+                    raise ValueError(f"Self-loop ring closure {tok!r} in SMILES: {smiles!r}")
+                if pending_bond is not None:
+                    bt = pending_bond
+                elif open_bt is not None:
+                    bt = open_bt
+                elif aromatic_flags[other_idx] and aromatic_flags[prev_atom]:
+                    bt = "aromatic"
+                else:
+                    bt = "single"
                 bonds_meta.append((other_idx, prev_atom, bt))
-                pending_bond = "single"
+                pending_bond = None
             else:
                 ring_open[tok] = (prev_atom, pending_bond)
-                pending_bond = "single"
+                pending_bond = None
         else:
-            is_arom = tok.islower() and not tok.startswith("[")
-            if tok.startswith("["):
+            is_bracketed = tok.startswith("[")
+            if is_bracketed:
+                inner = tok[1:-1]
+                if not inner or not re.match(r"^\d*(?:[A-Z][a-z]?|[a-z])", inner):
+                    raise ValueError(f"Invalid bracket atom {tok!r} in SMILES: {smiles!r}")
+                is_arom = bool(re.match(r"^\d*[a-z]", inner))
                 sym, q, eh = _parse_bracket_atom(tok)
             else:
+                is_arom = tok.islower()
                 sym, q, eh = tok.capitalize(), 0, 0
             idx = len(atoms_meta)
-            atoms_meta.append((sym, q, eh))
+            atoms_meta.append((sym, q, eh, is_bracketed))
             aromatic_flags.append(is_arom)
             if prev_atom is not None:
-                bt = pending_bond
-                if is_arom and aromatic_flags[prev_atom] and bt == "single" and (idx % 2 == 1):
-                    bt = "double"
+                if pending_bond is not None:
+                    bt = pending_bond
+                elif is_arom and aromatic_flags[prev_atom]:
+                    bt = "aromatic"
+                else:
+                    bt = "single"
                 bonds_meta.append((prev_atom, idx, bt))
             prev_atom = idx
-            pending_bond = "single"
+            pending_bond = None
+
+    if stack:
+        raise ValueError(f"Unclosed parenthesis '(' in SMILES: {smiles!r}")
+    if ring_open:
+        raise ValueError(
+            f"Unclosed ring closure(s) {sorted(ring_open.keys())} in SMILES: {smiles!r}"
+        )
+    if pending_bond is not None:
+        raise ValueError(f"Trailing bond symbol at end of SMILES: {smiles!r}")
+    if not atoms_meta:
+        raise ValueError(f"No atoms found in SMILES: {smiles!r}")
+
+
 
     # Lay out 2D coordinates cleanly: detect ring cycles first, then BFS branches
     n = len(atoms_meta)
@@ -961,7 +1014,8 @@ def _parse_smiles_fallback(
     while len(coords) < n:
         if not bfs_queue:
             unplaced = next(i for i in range(n) if i not in coords)
-            coords[unplaced] = Vec2(len(coords) * bond_length * 1.5, 0.0)
+            max_x = max((p.x for p in coords.values()), default=0.0)
+            coords[unplaced] = Vec2(max_x + bond_length * 2.2, 0.0)
             bfs_queue.append(unplaced)
             step_parity[unplaced] = 1
         curr = bfs_queue.popleft()
@@ -989,12 +1043,12 @@ def _parse_smiles_fallback(
             step_parity.setdefault(nb, -step_parity.get(curr, 1))
             bfs_queue.append(nb)
 
-    # Populate Molecule with automatic implicit H on non-carbon heteroatoms
-    valence_defaults = {"O": 2, "N": 3, "S": 2, "F": 1, "Cl": 1, "Br": 1, "I": 1}
-    bond_order_sum: dict[int, int] = {i: 0 for i in range(n)}
-    order_val = {"single": 1, "double": 2, "triple": 3}
+    # Populate Molecule with automatic implicit H on unbracketed organic heteroatoms
+    valence_defaults = {"O": 2.0, "N": 3.0, "S": 2.0, "P": 3.0, "F": 1.0, "Cl": 1.0, "Br": 1.0, "I": 1.0}
+    bond_order_sum: dict[int, float] = {i: 0.0 for i in range(n)}
+    order_val = {"single": 1.0, "double": 2.0, "triple": 3.0, "aromatic": 1.5}
     for u, v, bt in bonds_meta:
-        val = order_val.get(bt, 1)
+        val = order_val.get(bt, 1.0)
         bond_order_sum[u] += val
         bond_order_sum[v] += val
 
@@ -1005,9 +1059,11 @@ def _parse_smiles_fallback(
         annotation_pos=annotation_pos,
         annotation_color=annotation_color,
     )
-    for idx, (sym, q, eh) in enumerate(atoms_meta):
-        if eh == 0 and sym in valence_defaults and q == 0:
-            eh = max(0, valence_defaults[sym] - bond_order_sum[idx])
+    for idx, (sym, q, eh, is_bracketed) in enumerate(atoms_meta):
+        if not is_bracketed and eh == 0 and sym in valence_defaults and q == 0:
+            rem = valence_defaults[sym] - bond_order_sum[idx]
+            if rem > 0.5:
+                eh = int(round(rem))
         p = coords[idx]
         mol.add_atom(sym, p.x, p.y, charge=q, explicit_h=eh)
     for u, v, bt in bonds_meta:

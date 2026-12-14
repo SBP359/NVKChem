@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nvkchem"
-version = "1.0.6"
-description = "NVKChem (Notation & Visualization Kit for Chemistry) — Publication-quality ACS 1996 / ChemDraw-grade programmatic chemical reaction mechanism, equation, and catalytic cycle renderer for Python, YAML DSL, and AI PDF pipelines."
+version = "1.0.7"
+description = "NVKChem (Notation & Visualization Kit for Chemistry) — ACS 1996-styled programmatic vector chemical reaction mechanism, equation, and catalytic cycle renderer for Python, YAML DSL, and AI PDF pipelines."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
