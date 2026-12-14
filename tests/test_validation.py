@@ -227,5 +227,40 @@ class TestChemicalValidation(unittest.TestCase):
         self.assertTrue(any(w.code == "LABEL_OVERLAP" for w in rep.warnings))
 
 
+
+    def test_strict_mode_fails_on_label_overlap(self) -> None:
+        """Issue 4: strict=True promotes LABEL_OVERLAP warnings to errors."""
+        mol = Molecule(name="crowded_strict")
+        mol.add_atom("OH", 0.0, 0.0)
+        mol.add_atom("NH2", 4.0, 0.0)
+        scene = LinearLayout().add_step(SpeciesGroup(id="s1", molecules=[mol])).build()
+        self.assertTrue(validate_scene(scene, strict=False).valid)
+        rep_strict = validate_scene(scene, strict=True)
+        self.assertFalse(rep_strict.valid)
+        self.assertTrue(any(e.code == "LABEL_OVERLAP" for e in rep_strict.errors))
+
+    def test_balance_unavailable_fails_when_check_balance_requested(self) -> None:
+        """Issue 6: check_balance=True on a single-species scene fails with BALANCE_UNAVAILABLE."""
+        mol = Molecule.from_smiles("CCO", name="only_one")
+        scene = LinearLayout().add_step(SpeciesGroup(id="s1", molecules=[mol])).build()
+        rep = validate_scene(scene, check_balance=True)
+        self.assertFalse(rep.valid)
+        self.assertTrue(any(e.code == "BALANCE_UNAVAILABLE" for e in rep.errors))
+
+    def test_rejects_duplicate_molecule_names(self) -> None:
+        """Issue 8: Duplicate molecule names raise in SpeciesGroup and fail validate_scene."""
+        m1 = Molecule.from_smiles("CC", name="m")
+        m2 = Molecule.from_smiles("CCO", name="m")
+        with self.assertRaises(ValueError):
+            SpeciesGroup(id="dup", molecules=[m1, m2])
+        # Also test across steps in a Scene
+        layout = LinearLayout()
+        layout.add_step(SpeciesGroup(id="s1", molecules=[m1]))
+        layout.add_step(SpeciesGroup(id="s2", molecules=[m2]))
+        rep = validate_scene(layout.build())
+        self.assertFalse(rep.valid)
+        self.assertTrue(any(e.code == "DUPLICATE_MOLECULE_NAME" for e in rep.errors))
+
+
 if __name__ == "__main__":
     unittest.main()

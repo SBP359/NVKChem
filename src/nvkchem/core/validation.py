@@ -455,6 +455,7 @@ def validate_scene(
     scene: Scene,
     *,
     check_balance: bool = False,
+    strict: bool = False,
 ) -> ValidationReport:
     """Validate structural, charge-aware valence, and curved-arrow integrity in a :class:`Scene`.
 
@@ -471,7 +472,18 @@ def validate_scene(
         proposed intermediates are appropriate.
     """
     report = ValidationReport()
-    mol_map: dict[str, Molecule] = {m.name: m for m in scene.molecules}
+    mol_map: dict[str, Molecule] = {}
+    for m in scene.molecules:
+        if m.name in mol_map:
+            report.issues.append(
+                ValidationIssue(
+                    severity="error",
+                    code="DUPLICATE_MOLECULE_NAME",
+                    message=f"Duplicate molecule name {m.name!r} in scene; curved arrows resolve molecules by name.",
+                    entity=m.name,
+                )
+            )
+        mol_map[m.name] = m
 
     # Identify transition-state molecules wrapped in a ‡ bracket
     ts_names: set[str] = set()
@@ -567,11 +579,27 @@ def validate_scene(
         else:
             report.issues.append(
                 ValidationIssue(
-                    severity="warning",
-                    code="BALANCE_SKIPPED",
-                    message="Could not partition scene into a single reactant/product reaction pair for balance checking.",
+                    severity="error",
+                    code="BALANCE_UNAVAILABLE",
+                    message="Requested balance check could not partition scene into a single reactant/product reaction pair.",
                     entity="reaction_balance",
                 )
             )
+
+    if strict:
+        promoted: list[ValidationIssue] = []
+        for iss in report.issues:
+            if iss.severity == "warning" and iss.code in ("LABEL_OVERLAP", "ARROWHEAD_OVERLAP", "ATOM_COLLISION"):
+                promoted.append(
+                    ValidationIssue(
+                        severity="error",
+                        code=iss.code,
+                        message=iss.message,
+                        entity=iss.entity,
+                    )
+                )
+            else:
+                promoted.append(iss)
+        report.issues = promoted
 
     return report

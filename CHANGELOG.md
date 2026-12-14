@@ -2,6 +2,20 @@
 
 All notable changes to **NVKChem** (*Notation & Visualization Kit for Chemistry*) are documented in this file.
 
+## [1.0.8] - 2026-12-14
+
+### Fixed
+- **CairoSVG PDF/PNG Subscript Layout (`nvkchem.render.svg_backend`)**: Replaced `<tspan dy>` inside centered text with pre-measured, start-anchored individual `<text>` runs so `CH3CH=CHCHO`, `H2SO4`, and `H2O` export cleanly to PNG and PDF without scrambled or overlapping characters.
+- **Multi-Ring SMILES Guard (`nvkchem.core.molecule`)**: Pure-Python fallback now detects polycyclic/fused/linked SMILES (e.g., naphthalene, biphenyl) and raises a clear `ValueError` advising `pip install "nvkchem[rdkit]"` rather than rendering collapsed geometry.
+- **Aromatic Heterocycle Kekulization Without RDKit (`nvkchem.core.molecule`)**: Added Kekulé bond assignment to `_parse_smiles_fallback()` so pyrrole (`c1cc[nH]c1`), furan (`c1ccoc1`), imidazole (`c1c[nH]cn1`), benzene, pyridine, phenol, and nitrobenzene validate cleanly without RDKit.
+- **Curved-Arrow Label Trimming (`nvkchem.render.svg_backend`)**: Curved electron-pushing arrows targeting labeled atoms (`O`, `OH`, etc.) now trim via De Casteljau subdivision to stop cleanly outside the padded label bounding box so arrowheads do not obscure atom letters.
+- **Input & Balance Hardening (`nvkchem.core.molecule`, `nvkchem.dsl.parser`, `nvkchem.core.validation`)**: Rejects unknown periodic-table elements in SMILES (`[Xx]`), rejects empty reaction sides (`-> C`, `CC ->`), and fails with `BALANCE_UNAVAILABLE` (error) when `check_balance=True` cannot partition a scene.
+- **Chemical Typography (`nvkchem.render.svg_backend`)**: Multi-charge ions (`Fe3+`, `Cu2+`, `O2-`) now format as superscripts (`Fe³⁺`), kinetic labels (`E1cB`, `E1`, `E2`) stay unsubscripted, and backtick-wrapped spans (`` `H2O` ``) render literally.
+- **Duplicate Molecule Name Guard (`nvkchem.core.primitives`, `nvkchem.core.validation`)**: `SpeciesGroup` raises `ValueError` on repeated names within a step and `validate_scene()` flags `DUPLICATE_MOLECULE_NAME` across a scene.
+
+### Added
+- **Strict Validation Mode**: `validate_scene(scene, strict=True)` promotes visual layout warnings (`LABEL_OVERLAP`, `ARROWHEAD_OVERLAP`, `ATOM_COLLISION`) to errors (`51` total unit tests).
+
 ## [1.0.7] - 2026-12-14
 
 ### Fixed

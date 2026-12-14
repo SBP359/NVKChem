@@ -379,13 +379,19 @@ def parse_reaction_line(
             parts.append(tail)
         return parts
 
+    lhs_parts = _split_species(lhs_str)
+    rhs_parts = _split_species(rhs_str)
+    if not lhs_parts or not rhs_parts:
+        raise ValueError(
+            f"Reaction line must contain at least one reactant and one product: {line!r}"
+        )
     lhs_mols = [
         Molecule.from_smiles(s, name=f"r{i}")
-        for i, s in enumerate(_split_species(lhs_str))
+        for i, s in enumerate(lhs_parts)
     ]
     rhs_mols = [
         Molecule.from_smiles(s, name=f"p{i}")
-        for i, s in enumerate(_split_species(rhs_str))
+        for i, s in enumerate(rhs_parts)
     ]
 
     layout = LinearLayout(theme=theme, title=title)

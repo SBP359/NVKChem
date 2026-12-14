@@ -32,7 +32,7 @@ class TestPublicAPIAndVersionSync(unittest.TestCase):
         self.assertIsNotNone(m, "version not found in pyproject.toml")
         assert m is not None
         self.assertEqual(nvkchem.__version__, m.group(1))
-        self.assertEqual(nvkchem.__version__, "1.0.7")
+        self.assertEqual(nvkchem.__version__, "1.0.8")
 
     def test_all_exports_are_importable(self) -> None:
         for sym in nvkchem.__all__:

@@ -15,7 +15,7 @@ import math
 import re
 from xml.sax.saxutils import escape
 
-from nvkchem.core.geometry import BBox, Vec2, find_widest_angular_slots
+from nvkchem.core.geometry import BBox, CubicBezier, Vec2, find_widest_angular_slots
 from nvkchem.core.molecule import Bond, Molecule, estimate_formula_dimensions
 from nvkchem.core.primitives import (
     HighlightPanel,
@@ -28,85 +28,146 @@ from nvkchem.core.primitives import (
     StyleTheme,
 )
 
-# Regex matching explicit ^sup, _sub, chemical digit subscripts, or trailing charges
+# Regex matching backtick literals (`E1cB`), explicit ^sup / _sub,
+# multi-charge ions (Fe3+, Cu2+, O2-), standard kinetic labels (E1cB, E1, E2),
+# chemical digit subscripts, or trailing single charges / double-dagger.
 _CHEM_TOKEN_RE = re.compile(
-    r"(\^\{[^}]+\}|\^[\d+\-‡]+|_\{[^}]+\}|_\d+|(?<=[A-Za-z)\]])\d+|(?<=[A-Za-z0-9)\]δ])[+\-‡](?=$|\s|[.,;)])|‡)"
+    r"(`[^`]+`|\^\{[^}]+\}|\^[\d+\-‡]+|_\{[^}]+\}|_\d+"
+    r"|(?<=[A-Za-z)\]])\d+[+\-](?=$|\s|[.,;)])"
+    r"|\bE[12](?:cB)?\b"
+    r"|(?<=[A-Za-z)\]])\d+"
+    r"|(?<=[A-Za-z0-9)\]δ])[+\-‡](?=$|\s|[.,;)])|‡)"
 )
+
+_STEREO_ITALIC_RE = re.compile(r"\b(syn|anti|trans|cis|tert|sec)(?=-)")
+
+
+def _parse_chem_runs(text: str) -> list[tuple[str, str]]:
+    """Parse chemical text into flat styled runs ``[(content, kind), ...]``.
+
+    ``kind`` is one of ``"normal"``, ``"sub"``, ``"sup"``, or ``"italic"``.
+    Backtick-wrapped segments (e.g. ``"`E1cB`"``) render verbatim as normal text.
+    Trailing multi-charge ions (e.g. ``"Fe3+"``, ``"Cu2+"``) render as superscripts.
+    """
+    if not text:
+        return []
+    raw_runs: list[tuple[str, str]] = []
+    pos = 0
+    for m in _CHEM_TOKEN_RE.finditer(text):
+        start, end = m.span()
+        if start > pos:
+            raw_runs.append((text[pos:start], "normal"))
+        tok = m.group(0)
+        if tok.startswith("`") and tok.endswith("`"):
+            raw_runs.append((tok[1:-1], "literal"))
+        elif tok.startswith("^"):
+            content = (tok[2:-1] if tok.startswith("^{") else tok[1:]).replace("-", "−")
+            raw_runs.append((content, "sup"))
+        elif tok.startswith("_"):
+            content = tok[2:-1] if tok.startswith("_{") else tok[1:]
+            raw_runs.append((content, "sub"))
+        elif re.match(r"^E[12](?:cB)?$", tok):
+            raw_runs.append((tok, "literal"))
+        elif len(tok) >= 2 and tok[-1] in ("+", "-") and tok[:-1].isdigit():
+            content = tok[:-1] + ("−" if tok[-1] == "-" else "+")
+            raw_runs.append((content, "sup"))
+        elif tok in ("+", "-", "‡"):
+            content = "−" if tok == "-" else tok
+            raw_runs.append((content, "sup"))
+        else:
+            raw_runs.append((tok, "sub"))
+        pos = end
+    if pos < len(text):
+        raw_runs.append((text[pos:], "normal"))
+
+    # Split italic stereodescriptors (syn-, anti-, trans-, cis-, tert-, sec-) in normal runs
+    final_runs: list[tuple[str, str]] = []
+    for seg, kind in raw_runs:
+        if kind == "literal":
+            final_runs.append((seg, "normal"))
+            continue
+        if kind != "normal":
+            final_runs.append((seg, kind))
+            continue
+        p2 = 0
+        for sm in _STEREO_ITALIC_RE.finditer(seg):
+            if sm.start() > p2:
+                final_runs.append((seg[p2 : sm.start()], "normal"))
+            final_runs.append((sm.group(1), "italic"))
+            p2 = sm.end()
+        if p2 < len(seg):
+            final_runs.append((seg[p2:], "normal"))
+    return [(s, k) for s, k in final_runs if s]
+
+
+def _estimate_run_width(text: str, font_size: float, bold: bool = False) -> float:
+    """Estimate horizontal advance width of a single SVG text run in px."""
+    w = 0.0
+    scale = 1.05 if bold else 1.0
+    for ch in text:
+        if ch == " ":
+            w += font_size * 0.28
+        elif ch in "ilIj1.,:;!|":
+            w += font_size * 0.28
+        elif ch in "()[]{}tfJr":
+            w += font_size * 0.35
+        elif ch in "+−-–—=":
+            w += font_size * 0.56
+        elif ch.isdigit():
+            w += font_size * 0.55
+        elif ch in "MWmw":
+            w += font_size * 0.84
+        elif ch in "CGODQ":
+            w += font_size * 0.74
+        elif ch.isupper():
+            w += font_size * 0.68
+        elif ch in "δΔ‡·°":
+            w += font_size * 0.56
+        else:
+            w += font_size * 0.54
+    return w * scale
 
 
 def format_chemical_tspans(text: str, base_font_size: float) -> str:
     """Convert chemical formula text into SVG ``<tspan>`` runs with sub/superscripts.
 
     Automatically formats stoichiometric digits after elements or parentheses
-    (e.g., ``H2O``, ``SiCl4``, ``(R2N)3P=O``, ``Cl3SiO``, ``R1``) as subscripts,
-    and trailing/explicit charges or transition-state double-daggers (e.g.,
-    ``H+``, ``Cl-``, ``δ+``, ``δ-``, ``‡``) as superscripts.
+    (e.g., ``H2O``, ``SiCl4``, ``(R2N)3P=O``) as subscripts, multi-charge ions
+    (``Fe3+``, ``Cu2+``) and trailing charges (``H+``, ``Cl-``, ``δ+``, ``‡``)
+    as superscripts, preserves kinetic labels like ``E1cB``, and treats
+    backtick-wrapped spans (``"`E1cB`"``) as literal text.
     """
     if not text:
         return ""
     sub_size = base_font_size * 0.72
     sub_dy = base_font_size * 0.25
     sup_dy = -base_font_size * 0.33
-
+    runs = _parse_chem_runs(text)
     parts: list[str] = []
-    pos = 0
     pending_dy = 0.0
-
-    for m in _CHEM_TOKEN_RE.finditer(text):
-        start, end = m.span()
-        if start > pos:
-            normal_seg = escape(text[pos:start])
+    for seg, kind in runs:
+        esc = escape(seg)
+        if kind == "sub":
+            shift = sub_dy + pending_dy
+            parts.append(f'<tspan dy="{shift:.2f}" font-size="{sub_size:.2f}">{esc}</tspan>')
+            pending_dy = -sub_dy
+        elif kind == "sup":
+            shift = sup_dy + pending_dy
+            parts.append(f'<tspan dy="{shift:.2f}" font-size="{sub_size:.2f}">{esc}</tspan>')
+            pending_dy = -sup_dy
+        elif kind == "italic":
             if abs(pending_dy) > 1e-6:
-                parts.append(f'<tspan dy="{pending_dy:.2f}">{normal_seg}</tspan>')
+                parts.append(f'<tspan dy="{pending_dy:.2f}" font-style="italic">{esc}</tspan>')
                 pending_dy = 0.0
             else:
-                parts.append(normal_seg)
-
-        tok = m.group(0)
-        if tok.startswith("^"):
-            content = tok[2:-1] if tok.startswith("^{") else tok[1:]
-            content = content.replace("-", "−")
-            shift = sup_dy + pending_dy
-            parts.append(
-                f'<tspan dy="{shift:.2f}" font-size="{sub_size:.2f}">{escape(content)}</tspan>'
-            )
-            pending_dy = -sup_dy
-        elif tok.startswith("_"):
-            content = tok[2:-1] if tok.startswith("_{") else tok[1:]
-            shift = sub_dy + pending_dy
-            parts.append(
-                f'<tspan dy="{shift:.2f}" font-size="{sub_size:.2f}">{escape(content)}</tspan>'
-            )
-            pending_dy = -sub_dy
-        elif tok in ("+", "-", "‡"):
-            content = "−" if tok == "-" else tok
-            shift = sup_dy + pending_dy
-            parts.append(
-                f'<tspan dy="{shift:.2f}" font-size="{sub_size:.2f}">{escape(content)}</tspan>'
-            )
-            pending_dy = -sup_dy
+                parts.append(f'<tspan font-style="italic">{esc}</tspan>')
         else:
-            shift = sub_dy + pending_dy
-            parts.append(
-                f'<tspan dy="{shift:.2f}" font-size="{sub_size:.2f}">{escape(tok)}</tspan>'
-            )
-            pending_dy = -sub_dy
-        pos = end
-
-    if pos < len(text):
-        tail = escape(text[pos:])
-        if abs(pending_dy) > 1e-6:
-            parts.append(f'<tspan dy="{pending_dy:.2f}">{tail}</tspan>')
-        else:
-            parts.append(tail)
-
-    out = "".join(parts)
-    out = re.sub(
-        r"\b(syn|anti|trans|cis|tert|sec)(?=-)",
-        r'<tspan font-style="italic">\1</tspan>',
-        out,
-    )
-    return out
+            if abs(pending_dy) > 1e-6:
+                parts.append(f'<tspan dy="{pending_dy:.2f}">{esc}</tspan>')
+                pending_dy = 0.0
+            else:
+                parts.append(esc)
+    return "".join(parts)
 
 
 def _clip_segment_to_box(p_inside: Vec2, p_outside: Vec2, box: BBox) -> Vec2:
@@ -197,34 +258,86 @@ class SVGBackend:
         dominant_baseline: str = "central",
     ) -> str:
         weight = ' font-weight="700"' if bold else (' font-weight="500"' if medium else "")
-        style = ' font-style="italic"' if italic else ""
+        base_style = ' font-style="italic"' if italic else ""
         ls = f' letter-spacing="{letter_spacing:.2f}"' if letter_spacing else ""
-        tspans = format_chemical_tspans(text, font_size)
-        # Use explicit SVG 1.1 alphabetic baseline offset instead of
-        # dominant-baseline="central" so CairoSVG / librsvg / Inkscape PDF
-        # exports align subscripts and atom labels consistently with browsers.
-        if dominant_baseline == "central":
-            y_val = pos.y + font_size * 0.35
-            db_attr = ""
+        runs = _parse_chem_runs(text)
+        if not runs:
+            return ""
+        y_base = pos.y + font_size * 0.35 if dominant_baseline == "central" else pos.y
+        db_attr = "" if dominant_baseline == "central" else f' dominant-baseline="{dominant_baseline}"'
+        ff = escape(self.theme.font_family)
+        c_esc = escape(color)
+
+        # Fast path for single normal/italic run (no sub/sup): single <text> element
+        if len(runs) == 1 and runs[0][1] in ("normal", "italic"):
+            seg, kind = runs[0]
+            st = ' font-style="italic"' if (italic or kind == "italic") else ""
+            common = (
+                f'x="{pos.x:.2f}" y="{y_base:.2f}" font-family="{ff}" '
+                f'font-size="{font_size:.2f}" text-anchor="{anchor}"'
+                f"{db_attr}{weight}{st}{ls}"
+            )
+            esc = escape(seg)
+            fg = f'<text {common} fill="{c_esc}">{esc}</text>'
+            if not halo:
+                return fg
+            bg = (
+                f'<text {common} fill="none" stroke="#FFFFFF" '
+                f'stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">{esc}</text>'
+            )
+            return f"{bg}{fg}"
+
+        # Multi-run formula (subscripts/superscripts/italics): emit start-anchored
+        # individual <text> elements with precomputed x/y coordinates so CairoSVG
+        # PDF/PNG export never scrambles <tspan dy> inside centered text.
+        sub_size = font_size * 0.72
+        run_specs: list[tuple[str, float, float, str, float]] = []  # (seg, fs, y, style, w)
+        total_w = 0.0
+        for seg, kind in runs:
+            if kind == "sub":
+                fs = sub_size
+                ry = y_base + font_size * 0.26
+                st = base_style
+            elif kind == "sup":
+                fs = sub_size
+                ry = y_base - font_size * 0.34
+                st = base_style
+            elif kind == "italic":
+                fs = font_size
+                ry = y_base
+                st = ' font-style="italic"'
+            else:
+                fs = font_size
+                ry = y_base
+                st = base_style
+            rw = _estimate_run_width(seg, fs, bold=bold)
+            run_specs.append((seg, fs, ry, st, rw))
+            total_w += rw
+
+        if anchor == "middle":
+            cur_x = pos.x - total_w * 0.5
+        elif anchor == "end":
+            cur_x = pos.x - total_w
         else:
-            y_val = pos.y
-            db_attr = f' dominant-baseline="{dominant_baseline}"'
-        common = (
-            f'x="{pos.x:.2f}" y="{y_val:.2f}" '
-            f'font-family="{escape(self.theme.font_family)}" '
-            f'font-size="{font_size:.2f}" text-anchor="{anchor}"'
-            f"{db_attr}{weight}{style}{ls}"
-        )
-        fg = f'<text {common} fill="{escape(color)}">{tspans}</text>'
-        if not halo:
-            return fg
-        # Two-pass SVG 1.1 knockout halo (avoids SVG2 paint-order="stroke",
-        # which CairoSVG ignores and otherwise paints white over dark labels).
-        bg = (
-            f'<text {common} fill="none" stroke="#FFFFFF" '
-            f'stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">{tspans}</text>'
-        )
-        return f"{bg}{fg}"
+            cur_x = pos.x
+
+        bg_elems: list[str] = []
+        fg_elems: list[str] = []
+        for seg, fs, ry, st, rw in run_specs:
+            common = (
+                f'x="{cur_x:.2f}" y="{ry:.2f}" font-family="{ff}" '
+                f'font-size="{fs:.2f}" text-anchor="start"{db_attr}{weight}{st}{ls}'
+            )
+            esc = escape(seg)
+            if halo:
+                bg_elems.append(
+                    f'<text {common} fill="none" stroke="#FFFFFF" '
+                    f'stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">{esc}</text>'
+                )
+            fg_elems.append(f'<text {common} fill="{c_esc}">{esc}</text>')
+            cur_x += rw
+
+        return "".join(bg_elems) + "".join(fg_elems)
 
     def _render_bond(
         self,
@@ -639,10 +752,45 @@ class SVGBackend:
         elems.append("</g>")
         return elems
 
+    def _trim_curved_arrow_for_label(self, rca: RenderedCurvedArrow) -> CubicBezier:
+        """Trim a curved arrow's end so its arrowhead stops outside the target atom's label box."""
+        curve = rca.curve
+        tgt = rca.arrow.target
+        if tgt.kind != "atom":
+            return curve
+        mol = next((m for m in self.scene.molecules if m.name == tgt.molecule), None)
+        if mol is None or not (0 <= tgt.index < len(mol.atoms)):
+            return curve
+        if not mol.atom_display_label(tgt.index):
+            return curve
+        box = mol.atom_label_bbox(tgt.index, self.theme.font_size).pad(4.5)
+        if not (box.xmin <= curve.p3.x <= box.xmax and box.ymin <= curve.p3.y <= box.ymax):
+            return curve
+        # Walk backward from t=1.0 to find the outer boundary of the label box
+        t_out = 1.0
+        for step in range(1, 41):
+            t_cand = 1.0 - step * 0.02
+            pt = curve.evaluate(t_cand)
+            if not (box.xmin <= pt.x <= box.xmax and box.ymin <= pt.y <= box.ymax):
+                t_out = t_cand
+                break
+        if t_out >= 0.99 or t_out <= 0.2:
+            return curve
+        # De Casteljau split on [0, t_out]
+        t = t_out
+        q0 = curve.p0.lerp(curve.p1, t)
+        q1 = curve.p1.lerp(curve.p2, t)
+        q2 = curve.p2.lerp(curve.p3, t)
+        r0 = q0.lerp(q1, t)
+        r1 = q1.lerp(q2, t)
+        s0 = r0.lerp(r1, t)
+        return CubicBezier(curve.p0, q0, r0, s0)
+
     def _render_curved_arrow(self, rca: RenderedCurvedArrow) -> list[str]:
         kind = "curved-fishhook" if rca.arrow.arrow_type == "fishhook" else "curved-full"
         mid = self._ensure_marker(kind, rca.color)
-        d = rca.curve.to_svg_path()
+        curve = self._trim_curved_arrow_for_label(rca)
+        d = curve.to_svg_path()
         out: list[str] = []
         if self.theme.arrow_halo:
             out.append(

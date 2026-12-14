@@ -836,11 +836,31 @@ _SMILES_TOKEN_RE = re.compile(
 )
 
 
+_VALID_ELEMENTS: frozenset[str] = frozenset({
+    "H", "D", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne",
+    "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar", "K", "Ca",
+    "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn",
+    "Ga", "Ge", "As", "Se", "Br", "Kr", "Rb", "Sr", "Y", "Zr",
+    "Nb", "Mo", "Tc", "Ru", "Rh", "Pd", "Ag", "Cd", "In", "Sn",
+    "Sb", "Te", "I", "Xe", "Cs", "Ba", "La", "Ce", "Pr", "Nd",
+    "Pm", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm", "Yb",
+    "Lu", "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au", "Hg",
+    "Tl", "Pb", "Bi", "Po", "At", "Rn", "Fr", "Ra", "Ac", "Th",
+    "Pa", "U", "Np", "Pu", "Am", "Cm", "Bk", "Cf", "Es", "Fm",
+    "Md", "No", "Lr", "Rf", "Db", "Sg", "Bh", "Hs", "Mt", "Ds",
+    "Rg", "Cn", "Nh", "Fl", "Mc", "Lv", "Ts", "Og",
+})
+
+
 def _parse_bracket_atom(token: str) -> tuple[str, int, int]:
     """Parse ``[NH3+]`` or ``[O-]`` into ``(symbol, charge, explicit_h)``."""
     inner = token[1:-1]
-    sym_match = re.match(r"([A-Z][a-z]?|[a-z])", inner)
-    symbol = sym_match.group(1).capitalize() if sym_match else "C"
+    sym_match = re.match(r"\d*([A-Z][a-z]?|[a-z])", inner)
+    if not sym_match:
+        raise ValueError(f"Invalid bracket atom {token!r}: missing element symbol.")
+    symbol = sym_match.group(1).capitalize()
+    if symbol not in _VALID_ELEMENTS:
+        raise ValueError(f"Unknown element symbol {symbol!r} in bracket atom {token!r}.")
     rest = inner[sym_match.end() :] if sym_match else ""
     h_match = re.search(r"H(\d*)", rest)
     explicit_h = 0
@@ -970,6 +990,86 @@ def _parse_smiles_fallback(
     for u, v, _ in bonds_meta:
         adj[u].append(v)
         adj[v].append(u)
+
+    # Issue 2: Count connected components and cyclomatic ring count (E - V + C).
+    # Multi-ring systems (fused rings like naphthalene, linked rings like biphenyl)
+    # require RDKit's 2D coordinate solver rather than a single-polygon fallback.
+    comp_seen: set[int] = set()
+    n_components = 0
+    for i in range(n):
+        if i not in comp_seen:
+            n_components += 1
+            q_c: deque[int] = deque([i])
+            comp_seen.add(i)
+            while q_c:
+                cur = q_c.popleft()
+                for nb in adj[cur]:
+                    if nb not in comp_seen:
+                        comp_seen.add(nb)
+                        q_c.append(nb)
+    n_rings = len(bonds_meta) - n + n_components
+    if n_rings > 1:
+        raise ValueError(
+            f"Multi-ring SMILES ({n_rings} rings, e.g. fused or linked rings) cannot be laid out "
+            f"reliably without RDKit: {smiles!r}. Install RDKit with: pip install 'nvkchem[rdkit]'."
+        )
+
+    # Issue 3: Kekulize aromatic rings (benzene, pyridine, pyrrole, furan, imidazole, etc.)
+    # Heteroatoms contributing a lone pair to the aromatic sextet (o, s, [nH], [c-])
+    # take two single bonds; remaining sp2 aromatic ring atoms receive alternating
+    # double/single Kekule bonds via maximum matching on the aromatic subgraph.
+    arom_edges = [idx for idx, (_, _, bt) in enumerate(bonds_meta) if bt == "aromatic"]
+    if arom_edges:
+        # Determine which aromatic atoms can participate in an aromatic double bond
+        can_double: set[int] = set()
+        for idx, (sym, q, eh, _is_b) in enumerate(atoms_meta):
+            if not aromatic_flags[idx]:
+                continue
+            if sym in ("O", "S") and q == 0:
+                continue  # furan/thiophene: lone-pair donor, 2 single bonds only
+            if sym == "N" and eh >= 1 and q == 0:
+                continue  # pyrrole / imidazole [nH]: lone-pair donor, 2 single bonds only
+            if sym == "C" and q == -1:
+                continue  # cyclopentadienyl-type anion
+            # Skip atoms that already have an exocyclic double bond (e.g. pyridone)
+            has_exo_double = any(
+                bt == "double" and (u == idx or v == idx) for u, v, bt in bonds_meta
+            )
+            if not has_exo_double:
+                can_double.add(idx)
+
+        # Build adjacency of eligible aromatic edges and find alternating matching
+        elig_edges = [
+            e_idx for e_idx in arom_edges
+            if bonds_meta[e_idx][0] in can_double and bonds_meta[e_idx][1] in can_double
+        ]
+        # Backtracking maximum matching on the small single-ring aromatic subgraph
+        best_match: list[int] = []
+
+        def _match_bt(pos: int, used: set[int], chosen: list[int]) -> None:
+            nonlocal best_match
+            if len(chosen) > len(best_match):
+                best_match = list(chosen)
+            if pos >= len(elig_edges) or len(chosen) + (len(elig_edges) - pos) <= len(best_match):
+                return
+            e_i = elig_edges[pos]
+            u, v, _ = bonds_meta[e_i]
+            if u not in used and v not in used:
+                used.add(u)
+                used.add(v)
+                chosen.append(e_i)
+                _match_bt(pos + 1, used, chosen)
+                chosen.pop()
+                used.remove(u)
+                used.remove(v)
+            _match_bt(pos + 1, used, chosen)
+
+        _match_bt(0, set(), [])
+        if best_match and len(best_match) * 2 == len(can_double):
+            double_set = set(best_match)
+            for e_idx in arom_edges:
+                u, v, _ = bonds_meta[e_idx]
+                bonds_meta[e_idx] = (u, v, "double" if e_idx in double_set else "single")
 
     coords: dict[int, Vec2] = {}
     # Check for a primary ring (e.g., 5- or 6-membered) to lay out as regular polygon

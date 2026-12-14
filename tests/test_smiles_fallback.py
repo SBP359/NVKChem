@@ -41,20 +41,21 @@ class TestAromaticChemistryAndSMILESFallback(unittest.TestCase):
         benz = self._fallback("c1ccccc1", name="benzene")
         self.assertEqual(len(benz.atoms), 6)
         self.assertEqual(len(benz.bonds), 6)
-        self.assertTrue(all(b.bond_type == "aromatic" for b in benz.bonds))
+        double_ct = sum(1 for b in benz.bonds if b.bond_type == "double")
+        single_ct = sum(1 for b in benz.bonds if b.bond_type == "single")
+        self.assertEqual((double_ct, single_ct), (3, 3))
         self.assertTrue(validate_molecule(benz).valid)
 
         scene = LinearLayout().add_step(SpeciesGroup(id="s1", molecules=[benz])).build()
         svg = render_svg(scene)
         ET.fromstring(svg)
-        self.assertIn("stroke-dasharray", svg)
 
     def test_nitrobenzene_aromatic_and_charged_nitro_group(self) -> None:
         """Scenario C: Nitrobenzene c1ccccc1[N+](=O)[O-] parses, validates, and renders."""
         nb = self._fallback("c1ccccc1[N+](=O)[O-]", name="nitrobenzene")
         self.assertEqual(len(nb.atoms), 9)
-        arom_bonds = [b for b in nb.bonds if b.bond_type == "aromatic"]
-        self.assertEqual(len(arom_bonds), 6)
+        ring_doubles = sum(1 for b in nb.bonds if b.a1 < 6 and b.a2 < 6 and b.bond_type == "double")
+        self.assertEqual(ring_doubles, 3)
         charges = {a.symbol: a.charge for a in nb.atoms if a.charge != 0}
         self.assertEqual(charges, {"N": 1, "O": -1})
         self.assertTrue(validate_molecule(nb).valid)
@@ -160,6 +161,34 @@ class TestAromaticChemistryAndSMILESFallback(unittest.TestCase):
 
         unbal2 = parse_reaction_line("c1ccccc1 -> Clc1ccccc1")
         self.assertFalse(validate_scene(unbal2, check_balance=True).valid)
+
+
+
+    def test_aromatic_heterocycles_pyrrole_furan_imidazole_without_rdkit(self) -> None:
+        """Issue 3: Pyrrole, furan, and imidazole Kekulize cleanly and pass validation without RDKit."""
+        for name, smi in [
+            ("pyrrole", "c1cc[nH]c1"),
+            ("furan", "c1ccoc1"),
+            ("imidazole", "c1c[nH]cn1"),
+        ]:
+            mol = self._fallback(smi, name=name)
+            rep = validate_molecule(mol)
+            self.assertTrue(rep.valid, f"{name} ({smi}) failed validation: {rep.errors}")
+            self.assertEqual(sum(1 for b in mol.bonds if b.bond_type == "double"), 2)
+
+    def test_rejects_multi_ring_smiles_without_rdkit(self) -> None:
+        """Issue 2: Fused (naphthalene) and linked (biphenyl) rings raise clear ValueError without RDKit."""
+        for smi in ("c1ccc2ccccc2c1", "c1ccccc1-c2ccccc2"):
+            with self.assertRaises(ValueError, msg=f"Expected ValueError for multi-ring {smi}"):
+                self._fallback(smi, name="poly")
+
+    def test_rejects_unknown_elements_and_empty_reaction_sides(self) -> None:
+        """Issue 6: [Xx] and empty LHS/RHS reaction lines must raise ValueError."""
+        with self.assertRaises(ValueError):
+            self._fallback("[Xx]", name="unknown")
+        for bad_rxn in ("[Xx] -> C", "-> C", "CC ->"):
+            with self.assertRaises(ValueError, msg=f"Expected ValueError for {bad_rxn!r}"):
+                parse_reaction_line(bad_rxn)
 
 
 if __name__ == "__main__":

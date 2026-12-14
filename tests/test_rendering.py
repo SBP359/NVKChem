@@ -99,5 +99,42 @@ steps:
         self.assertIn('fill="none" stroke="#FFFFFF"', svg)
 
 
+
+    def test_cairosvg_start_anchored_subscripts_and_ion_literal_formatting(self) -> None:
+        """Issues 1 & 7: Start-anchored <text> runs (no <tspan dy>), Fe3+ superscript, E1cB & backtick literal."""
+        from nvkchem.render.svg_backend import _parse_chem_runs
+
+        self.assertEqual(_parse_chem_runs("Fe3+"), [("Fe", "normal"), ("3+", "sup")])
+        self.assertEqual(_parse_chem_runs("E1cB"), [("E1cB", "normal")])
+        self.assertEqual(_parse_chem_runs("`H2O`"), [("H2O", "normal")])
+        self.assertEqual(_parse_chem_runs("H2SO4"), [("H", "normal"), ("2", "sub"), ("SO", "normal"), ("4", "sub")])
+
+        scene = parse_reaction_line("CC=O -> CC=O [H2SO4 | Fe3+ / E1cB]")
+        svg = render_svg(scene)
+        ET.fromstring(svg)
+        self.assertNotIn("<tspan dy=", svg)
+        self.assertIn("E1cB", svg)
+
+    def test_curved_arrow_endpoint_trims_outside_target_atom_label(self) -> None:
+        """Issue 5: Curved arrow pointing to labeled atom stops outside its label box."""
+        from nvkchem.render.svg_backend import SVGBackend
+        mol = Molecule(name="m")
+        a0 = mol.add_atom("O", 0.0, 0.0, lone_pairs=1)
+        a1 = mol.add_atom("C", 40.0, 0.0)
+        a2 = mol.add_atom("O", 80.0, 0.0)
+        mol.add_bond(a0, a1, "single")
+        mol.add_bond(a1, a2, "double")
+        grp = SpeciesGroup(
+            id="s1",
+            molecules=[mol],
+            curved_arrows=[CurvedArrow(AnchorRef.lone_pair("m", 0, 0), AnchorRef.atom("m", 2))],
+        )
+        scene = LinearLayout().add_step(grp).build()
+        backend = SVGBackend(scene)
+        trimmed = backend._trim_curved_arrow_for_label(scene.curved_arrows[0])
+        box = scene.molecules[0].atom_label_bbox(2, scene.theme.font_size)
+        self.assertFalse(box.xmin <= trimmed.p3.x <= box.xmax and box.ymin <= trimmed.p3.y <= box.ymax)
+
+
 if __name__ == "__main__":
     unittest.main()

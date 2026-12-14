@@ -20,11 +20,11 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Version-1.0.7-0A2240?style=flat-square" alt="Version 1.0.7" />
+  <img src="https://img.shields.io/badge/Version-1.0.8-0A2240?style=flat-square" alt="Version 1.0.8" />
   <img src="https://img.shields.io/badge/Python-3.10%2B-0A2240?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/Standard-ACS%201996-EA580C?style=flat-square" alt="ACS 1996 Standard" />
   <img src="https://img.shields.io/badge/Output-SVG%20%7C%20PDF%20%7C%20PNG-0F172A?style=flat-square" alt="SVG PDF PNG" />
-  <img src="https://img.shields.io/badge/Tests-43%20Unit%20Tests-16A34A?style=flat-square" alt="43 Unit Tests" />
+  <img src="https://img.shields.io/badge/Tests-51%20Unit%20Tests-16A34A?style=flat-square" alt="51 Unit Tests" />
   <img src="https://img.shields.io/badge/License-MIT-2563EB?style=flat-square" alt="MIT License" />
 </p>
 
@@ -222,7 +222,7 @@ git clone https://github.com/SBP359/NVKChem.git
 cd NVKChem
 pip install -e ".[all]"
 
-# Run the full automated test suite (43 unit tests, including aromatic & fallback coverage)
+# Run the full automated test suite (51 unit tests, including aromatic & fallback coverage)
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
@@ -232,10 +232,10 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 ```text
 nvkchem/
-├── pyproject.toml                   # PEP 621 package metadata (v1.0.7) & optional extras
+├── pyproject.toml                   # PEP 621 package metadata (v1.0.8) & optional extras
 ├── README.md                        # Project guide & visual showcase
 ├── docs/
-│   └── nvkchem_documentation.pdf    # Documentary Technical Reference Manual (v1.0.7)
+│   └── nvkchem_documentation.pdf    # Documentary Technical Reference Manual (v1.0.8)
 ├── assets/                          # NVKChem logo & rendered showcase SVGs
 ├── .github/workflows/               # CI test matrix, version-sync guard & PyPI OIDC workflow
 ├── src/nvkchem/
@@ -257,7 +257,7 @@ nvkchem/
 │       ├── svg_backend.py           # Pure-Python ACS 1996 SVG renderer (incl. aromatic bonds)
 │       └── exporters.py             # SVG, high-DPI PNG & PDF export utilities
 ├── examples/                        # 5 runnable mechanism scripts
-└── tests/                           # 43 unit tests (geometry, layouts, fluent, API, validation, fallback)
+└── tests/                           # 51 unit tests (geometry, layouts, fluent, API, validation, fallback)
 ```
 
 ---

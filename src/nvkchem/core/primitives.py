@@ -270,6 +270,16 @@ class SpeciesGroup:
     annotation_pos: Literal["below", "above"] = "below"
     annotation_color: str | None = None
 
+    def __post_init__(self) -> None:
+        seen: set[str] = set()
+        for mol in self.molecules:
+            if mol.name in seen:
+                raise ValueError(
+                    f"Duplicate molecule name {mol.name!r} within SpeciesGroup {self.id!r}; "
+                    "each molecule in a step must have a unique name."
+                )
+            seen.add(mol.name)
+
 
 # ---------------------------------------------------------------------------
 # Compiled World-Space Scene Elements (output of Layout Engines)

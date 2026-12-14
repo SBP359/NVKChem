@@ -32,8 +32,9 @@ class TestFluentAPI(unittest.TestCase):
         )
         svg = render_svg(scene)
         ET.fromstring(svg)
-        self.assertIn('font-style="italic">syn</tspan>', svg)
-        self.assertIn('font-style="italic">trans</tspan>', svg)
+        self.assertIn('font-style="italic"', svg)
+        self.assertIn('>syn</text>', svg)
+        self.assertIn('>trans</text>', svg)
 
     def test_phase_scheme_optional_editorial_mode(self) -> None:
         m1 = Mol.ring(6, name="a", double=[(1, 2)])
