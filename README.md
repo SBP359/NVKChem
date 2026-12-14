@@ -9,7 +9,6 @@
 </p>
 
 <p>
-  <a href="https://pypi.org/project/nvkchem/">PyPi</a> •
   <a href="#-why-nvkchem">Why NVKChem?</a> •
   <a href="#-rendered-showcase">Showcase</a> •
   <a href="#-quickstart-zero-coordinate-api">Quickstart</a> •
@@ -27,9 +26,6 @@
   <img src="https://img.shields.io/badge/Output-SVG%20%7C%20PDF%20%7C%20PNG-0F172A?style=flat-square" alt="SVG PDF PNG" />
   <img src="https://img.shields.io/badge/Tests-43%20Unit%20Tests-16A34A?style=flat-square" alt="43 Unit Tests" />
   <img src="https://img.shields.io/badge/License-MIT-2563EB?style=flat-square" alt="MIT License" />
-  <a href="https://pypi.org/project/nvkchem/">
-  <img src="https://img.shields.io/pypi/v/nvkchem?style=flat-square&color=0A2240&logo=pypi&logoColor=white" alt="PyPI Version" />
-  </a>
 </p>
 
 </div>
